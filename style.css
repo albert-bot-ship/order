@@ -235,3 +235,19 @@ legend { padding: 0; margin-bottom: 8px; }
 .fighter b { font-weight: 400; font-size: 1.25rem; line-height: 1.35; overflow-wrap: anywhere; }
 .fighter .mini { color: var(--ink-2); font-size: .9rem; }
 .fighter:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+
+/* ---------- 快速新增、重複提醒、必點 ---------- */
+summary { display: flex; align-items: center; gap: 10px; min-height: 50px; margin-top: 20px; padding: 6px 16px; border-radius: 14px; background: var(--lav-soft); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary small { flex: 1; color: var(--ink-2); font-size: .85rem; }
+summary::after { content: ""; width: 10px; height: 10px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: translateY(-3px) rotate(45deg); }
+details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.dup { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #ffe9b3; }
+.dup p { overflow-wrap: anywhere; min-width: 0; }
+.dup .btn { flex: none; }
+.menu { display: grid; gap: 8px; margin-top: 12px; text-align: left; }
+.menu div { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; }
+.menu dt { padding: 1px 10px; border-radius: 8px; font-size: .9rem; }
+.menu dd { margin: 0; overflow-wrap: anywhere; }
+.menu .yes dt { background: var(--butter); }
+.menu .no dt { background: var(--ink-2); color: #fff; }

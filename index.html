@@ -158,7 +158,7 @@
           <input id="ghUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://github.com/帳號/儲存庫" aria-describedby="ghErr">
         </label>
         <p class="error" id="ghErr" hidden>請貼上 https://github.com/ 開頭的儲存庫網址</p>
-        <div class="actions"><button type="button" class="btn" id="ghSave">儲存連結</button><button type="button" class="btn" id="ghAuto" hidden>恢復自動</button></div>
+        <div class="actions"><button type="button" class="btn" id="ghSave">儲存連結</button><button type="button" class="btn" id="ghAuto" hidden>恢復原本的連結</button></div>
         <p class="note">連結只記在這台裝置，不會寫進 JSON。</p>
       </details>
     </div>
@@ -722,19 +722,15 @@ function uploadUrl(text) {
   const at = ['tree', 'blob', 'upload'].includes(kind) && branch ? [branch, ...dir] : ['main'];
   return ['https://github.com', user, repo.replace(/\.git$/, ''), 'upload', ...at].join('/');
 }
-/* 帳號.github.io/儲存庫/資料夾/ → 自動推出上傳頁 */
-function guessUrl({ hostname, pathname } = location) {
-  const user = (hostname.match(/^([a-z0-9-]+)\.github\.io$/i) || [])[1]; if (!user) return '';
-  const [repo, ...dir] = pathname.replace(/[^/]*\.html?$/, '').split('/').filter(Boolean);
-  return ['https://github.com', user, repo || `${user}.github.io`, 'upload', 'main', ...dir].join('/');
-}
-const ghUrl = () => uploadUrl(look.repo || '') || guessUrl();
+/* 這個網站的儲存庫 */
+const HOME_REPO = 'https://github.com/albert-bot-ship/order/upload/main';
+const ghUrl = () => uploadUrl(look.repo || '') || HOME_REPO;
 function renderGh() {
   const u = ghUrl();
   $('ghLink').hidden = !u; if (u) $('ghLink').href = u;
   $('ghNow').textContent = u ? decodeURI(u).split('/').slice(3, 5).join('/') : '還沒設定';
   if (!u) $('ghEdit').open = true;
-  $('ghAuto').hidden = !(look.repo && guessUrl());
+  $('ghAuto').hidden = !look.repo;
   if (document.activeElement !== $('ghUrl')) $('ghUrl').value = u;
 }
 $('ghSave').onclick = () => {
@@ -742,7 +738,7 @@ $('ghSave').onclick = () => {
   if (!u) return $('ghUrl').focus();
   look.repo = u; saveLook(); renderGh(); $('ghEdit').open = false; toast('連結存好了');
 };
-$('ghAuto').onclick = () => { delete look.repo; saveLook(); renderGh(); $('ghErr').hidden = true; toast('已恢復自動連結'); };
+$('ghAuto').onclick = () => { delete look.repo; saveLook(); renderGh(); $('ghErr').hidden = true; toast('已恢復原本的連結'); };
 $('ghLink').onclick = () => { waiting = false; renderSet(); };
 $('exportBtn').onclick = async () => {
   const text = exportText(), file = new File([text], FILE, { type: 'application/json' });

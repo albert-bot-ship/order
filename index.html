@@ -32,6 +32,7 @@
     </header>
 
     <div class="table">
+      <div class="seg" id="playMode" role="group" aria-label="玩法"></div>
       <div class="table-head"><h2 id="tableTitle"></h2><p id="drawHint" aria-live="polite"></p></div>
       <div id="table"></div>
     </div>
@@ -42,6 +43,9 @@
         <button type="button" class="link" id="clearFilters" hidden>清除條件</button>
       </div>
       <p class="lead">先縮小範圍再抽。都不選，就從全部店家裡抽。</p>
+      <h3>老店還是嘗鮮</h3><div class="chips" id="f-status"></div>
+      <div id="cityBlock"><h3>縣市</h3><div class="chips" id="f-cities"></div></div>
+      <div id="areaBlock"><h3>地區</h3><div class="chips" id="f-areas"></div></div>
       <h3>餐別</h3><div class="chips" id="f-meals"></div>
       <div id="typeBlock"><h3>類型</h3><div class="chips" id="f-types"></div></div>
       <h3>每人價位</h3><div class="chips" id="f-prices"></div>
@@ -54,24 +58,27 @@
   <!-- 店家 -->
   <section class="view" id="view-shops" aria-labelledby="h-shops" hidden>
     <div class="view-head">
-      <div><h1 id="h-shops">口袋店家</h1><p class="sub" id="shopSub"></p></div>
+      <div><h1 id="h-shops">吃過的店</h1><p class="sub" id="shopSub"></p></div>
       <button type="button" class="btn primary w" id="addBtn">新增店家</button>
     </div>
     <div class="tools" id="shopTools">
-      <input type="search" id="search" placeholder="搜尋店名、類型、備註" aria-label="搜尋店家">
+      <input type="search" id="search" placeholder="搜尋店名、地區、類型" aria-label="搜尋店家">
       <select id="sort" aria-label="排序方式">
         <option value="new">最近新增</option>
         <option value="rating">評分高到低</option>
-        <option value="old">最久沒吃</option>
+        <option value="name">店名</option>
       </select>
     </div>
     <ul class="shops" id="shopList"></ul>
   </section>
 
-  <!-- 紀錄 -->
-  <section class="view" id="view-log" aria-labelledby="h-log" hidden>
-    <div class="view-head"><div><h1 id="h-log">吃過紀錄</h1><p class="sub" id="logSub"></p></div></div>
-    <div id="logList"></div>
+  <!-- 想吃 -->
+  <section class="view" id="view-want" aria-labelledby="h-want" hidden>
+    <div class="view-head">
+      <div><h1 id="h-want">想吃清單</h1><p class="sub" id="wantSub"></p></div>
+      <button type="button" class="btn primary w" id="addWant">新增想吃</button>
+    </div>
+    <ul class="shops" id="wantList"></ul>
   </section>
 
   <!-- 設定 -->
@@ -116,7 +123,7 @@
 <nav class="tabs" aria-label="主選單">
   <button type="button" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="10" height="15" rx="2.5" transform="rotate(-10 9 12)"/><rect x="10" y="4" width="10" height="15" rx="2.5" transform="rotate(8 15 12)"/></svg>抽卡</button>
   <button type="button" data-tab="shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 8.5 0 0 1-6 8H9a9 8.5 0 0 1-6-8Z"/><path d="M8 8c-1-2 1-2 0-4M12.500 8c-1-2 1-2 0-4M17 8c-1-2 1-2 0-4"/></svg>店家</button>
-  <button type="button" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3.500"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>紀錄</button>
+  <button type="button" data-tab="want"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15.500 3 12 3 8.800A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.800C21 12 19 15.500 12 20Z"/></svg>想吃</button>
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>備份<i class="dot" id="dirtyDot" hidden></i></button>
 </nav>
 
@@ -128,6 +135,7 @@
       <button type="button" class="link" id="closeEditor">取消</button>
     </div>
     <div class="sheet-body">
+      <fieldset><legend>放進哪個清單</legend><div class="chips" id="i-status"></div></fieldset>
       <label class="field">Google 地圖連結或地址
         <textarea id="i-map" rows="2" placeholder="貼上地圖的分享連結，或直接輸入地址"></textarea>
       </label>
@@ -136,6 +144,15 @@
       </label>
       <p class="error" id="nameErr" hidden>請輸入店名</p>
 
+      <label class="field">縣市
+        <select id="i-city"></select>
+      </label>
+      <fieldset><legend>地區標籤（可以選很多個）</legend><div class="chips" id="i-areas"></div></fieldset>
+      <div class="add-row">
+        <input id="i-area" maxlength="12" autocomplete="off" placeholder="自訂地區，例如：車站旁" aria-label="自訂地區標籤">
+        <button type="button" class="btn" id="addArea">加入</button>
+      </div>
+
       <label class="field">料理類型
         <input id="i-type" maxlength="20" autocomplete="off" placeholder="點下面的，或自己輸入">
       </label>
@@ -143,19 +160,11 @@
 
       <fieldset><legend>餐別（沒選就當作都可以）</legend><div class="chips" id="i-meals"></div></fieldset>
       <fieldset><legend>每人價位</legend><div class="chips" id="i-price"></div></fieldset>
-      <fieldset><legend>評分</legend><div class="chips" id="i-rating"></div></fieldset>
+      <fieldset id="ratingBlock"><legend>評分</legend><div class="chips" id="i-rating"></div></fieldset>
 
       <label class="field">備註、推薦餐點
         <textarea id="i-note" rows="3" maxlength="500"></textarea>
       </label>
-
-      <div class="field"><label for="i-date">用餐日期</label>
-        <div class="date-row">
-          <input type="date" id="i-date">
-          <button type="button" class="btn" id="addDate">加入</button>
-        </div>
-        <ul class="dates" id="dateList"></ul>
-      </div>
 
       <button type="button" class="btn danger" id="delBtn" hidden>刪除這家店</button>
     </div>
@@ -208,6 +217,8 @@ const PHOTO_OK = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 const MEALS = ['早餐', '午餐', '下午茶', '晚餐', '宵夜'];
 const PRICES = [[1, '150 以下'], [2, '150–300'], [3, '300–600'], [4, '600 以上']];
 const TYPES = ['台式', '日式', '韓式', '火鍋', '麵飯', '小吃', '義式', '美式', '泰式', '甜點飲料'];
+const CITIES = ['台北市', '新北市', '基隆市', '桃園市', '新竹市', '新竹縣', '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '澎湖縣', '金門縣', '連江縣', '國外'];
+const AREAS = ['公司附近', '住家附近'];
 const $ = id => document.getElementById(id);
 
 /* ---------- 小工具 ---------- */
@@ -241,7 +252,7 @@ function clean(r) {
   if (r.deleted) return { ...base, deleted: true };
   const name = String(r.name || '').trim().slice(0, 60);
   if (!name) return null;
-  const visits = (Array.isArray(r.visits) ? r.visits : []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d));
+  const areas = (Array.isArray(r.areas) ? r.areas : []).map(a => String(a).trim().slice(0, 12)).filter(Boolean);
   return {
     ...base, name,
     map: String(r.map || '').trim(),
@@ -250,7 +261,9 @@ function clean(r) {
     price: [1, 2, 3, 4].includes(r.price) ? r.price : 0,
     rating: [1, 2, 3, 4, 5].includes(r.rating) ? r.rating : 0,
     note: String(r.note || ''),
-    visits: [...new Set(visits)].sort().reverse(),
+    status: r.status === 'want' ? 'want' : 'been',
+    city: CITIES.includes(r.city) ? r.city : '',
+    areas: [...new Set(areas)],
     createdAt: Number(r.createdAt) || base.updatedAt
   };
 }
@@ -298,7 +311,7 @@ function mergePhoto(j) {
   if (at <= pic.updatedAt || !(m.data === null || PHOTO_OK.test(m.data))) return false;
   return setPhoto(m.data, at);
 }
-const exportText = () => JSON.stringify({ app: 'eat-today', version: 1, exportedAt: new Date().toISOString(), mascot: { data: photo(), updatedAt: pic.updatedAt }, restaurants: all }, null, 2);
+const exportText = () => JSON.stringify({ app: 'eat-today', version: 2, exportedAt: new Date().toISOString(), mascot: { data: photo(), updatedAt: pic.updatedAt }, restaurants: all }, null, 2);
 
 function mapUrl(r) {
   const m = r.map.match(/https?:\/\/\S+/);
@@ -307,31 +320,40 @@ function mapUrl(r) {
 }
 const priceText = p => (PRICES.find(x => x[0] === p) || [])[1];
 function tags(r) {
-  const t = [r.type, r.meals.join('、'), r.price && priceText(r.price).replace(/(\d+)( 以[下上])?$/, '$1 元$2')].filter(Boolean);
+  const t = [r.city, ...r.areas, r.type, r.meals.join('、'), r.price && priceText(r.price).replace(/(\d+)( 以[下上])?$/, '$1 元$2').replace(' 以', '以')].filter(Boolean);
   return h('p', { class: 'tags' }, ...t.map(x => h('span', {}, x)));
 }
 const stars = n => n ? h('span', { class: 'stars', role: 'img', 'aria-label': `${n} 顆星` }, '★'.repeat(n), h('i', {}, '★'.repeat(5 - n))) : null;
 const mapLink = (r, cls = 'btn') => h('a', { class: cls, href: mapUrl(r), target: '_blank', rel: 'noopener' }, '看地圖');
-function eatToday(r) {
-  const d = iso();
-  if (r.visits.includes(d)) return toast('今天已經記過這家了');
-  if (put({ ...r, visits: [d, ...r.visits].sort().reverse() })) toast(`已記下：今天吃${r.name}`);
+const shareText = r => [`今天吃「${r.name}」！`, [r.city, r.type, r.price && priceText(r.price).replace(' 以', '以') + ' 元'].filter(Boolean).join('・').replace(/以([上下]) 元/, '元以$1'), r.note, mapUrl(r)].filter(Boolean).join('\n');
+async function share(r) {
+  const text = shareText(r);
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); toast('已複製，可以貼到 LINE'); }
+  catch { toast('這個瀏覽器不能分享'); }
 }
 
-/* ---------- 抽卡 ---------- */
-const filter = { meals: new Set(), types: new Set(), prices: new Set(), rating: 0 };
-let deck = [], result = null, lastId = null, deckSig = '';
+/* ---------- 抽卡與對決 ---------- */
+const filter = { status: '', cities: new Set(), areas: new Set(), meals: new Set(), types: new Set(), prices: new Set(), rating: 0 };
+const sets = ['cities', 'areas', 'meals', 'types', 'prices'];
+let play = 'card';                                   // card｜duel
+let deck = [], duel = [], round = 1, result = null, lastId = null, deckSig = '';
+const any = (set, list) => !set.size || list.some(x => set.has(x));
 const candidates = () => shops().filter(r =>
-  (!filter.meals.size || !r.meals.length || r.meals.some(m => filter.meals.has(m))) &&
-  (!filter.types.size || filter.types.has(r.type)) &&
-  (!filter.prices.size || filter.prices.has(r.price)) &&
+  (!filter.status || r.status === filter.status) &&
+  any(filter.cities, [r.city]) && any(filter.areas, r.areas) &&
+  (!r.meals.length || any(filter.meals, r.meals)) &&
+  any(filter.types, [r.type]) && any(filter.prices, [r.price]) &&
   r.rating >= filter.rating);
 
 function deal() {
-  let pool = candidates();
-  if (pool.length > 1) pool = pool.filter(r => r.id !== lastId);
+  const all = candidates(), pool = all.length > 1 ? all.filter(r => r.id !== lastId) : all;
   deck = shuffle(pool).slice(0, 5).map(r => r.id);
-  result = null;
+  duel = shuffle(all).slice(0, 3).map(r => r.id);    // 前兩家先比，贏的再比第三家
+  round = 1; result = null;
 }
 function chip(label, on, fn) {
   return h('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick: fn }, label);
@@ -343,53 +365,81 @@ function fill(box, chips) {
   if (i >= 0 && box.children[i]) box.children[i].focus({ preventScroll: true });
 }
 const flip = (set, v) => () => { set.has(v) ? set.delete(v) : set.add(v); renderDraw(); };
+const byName = (a, b) => a.localeCompare(b, 'zh-Hant');
+/* 只列出店家真的用到的選項 */
+function usedChips(key, values, box, block) {
+  for (const v of filter[key]) if (!values.includes(v)) filter[key].delete(v);
+  fill($(box), values.map(v => chip(v, filter[key].has(v), flip(filter[key], v))));
+  $(block).hidden = !values.length;
+}
+const usedAreas = list => { const u = [...new Set(list.flatMap(r => r.areas))]; return [...AREAS.filter(a => u.includes(a)), ...u.filter(a => !AREAS.includes(a)).sort(byName)]; };
 
 function renderDraw() {
-  const list = shops(), types = [...new Set(list.map(r => r.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-  for (const t of filter.types) if (!types.includes(t)) filter.types.delete(t);
+  const list = shops();
+  renderHome(list);
+  usedChips('cities', CITIES.filter(c => list.some(r => r.city === c)), 'f-cities', 'cityBlock');
+  usedChips('areas', usedAreas(list), 'f-areas', 'areaBlock');
+  usedChips('types', [...new Set(list.map(r => r.type).filter(Boolean))].sort(byName), 'f-types', 'typeBlock');
+  fill($('f-status'), [['been', '老店（吃過）'], ['want', '嘗鮮（想吃）']].map(([v, l]) => chip(l, filter.status === v, () => { filter.status = filter.status === v ? '' : v; renderDraw(); })));
   fill($('f-meals'), MEALS.map(m => chip(m, filter.meals.has(m), flip(filter.meals, m))));
-  fill($('f-types'), types.map(t => chip(t, filter.types.has(t), flip(filter.types, t))));
-  $('typeBlock').hidden = !types.length;
   fill($('f-prices'), PRICES.map(([v, l]) => chip(l, filter.prices.has(v), flip(filter.prices, v))));
   fill($('f-rating'), [3, 4, 5].map(n => chip(n === 5 ? '5 星' : `${n} 星以上`, filter.rating === n, () => { filter.rating = filter.rating === n ? 0 : n; renderDraw(); })));
-  $('clearFilters').hidden = !(filter.meals.size || filter.types.size || filter.prices.size || filter.rating);
+  $('clearFilters').hidden = !(filter.status || filter.rating || sets.some(k => filter[k].size));
+  $('playMode').hidden = !list.length;
+  fill($('playMode'), [['card', '翻牌'], ['duel', '三選一對決']].map(([v, l]) =>
+    h('button', { type: 'button', 'aria-pressed': String(play === v), onclick: () => { play = v; deal(); renderDraw(); } }, l)));
 
   const pool = candidates(), sig = pool.map(r => r.id).sort().join();
   if (sig !== deckSig) { deckSig = sig; deal(); }
-  const table = $('table'), hint = $('drawHint'), title = $('tableTitle');
-  renderHome(list);
-  const shown = result && list.find(r => r.id === result);
+  const table = $('table'), shown = result && list.find(r => r.id === result);
+  const say = (t, p) => { $('tableTitle').textContent = t; $('drawHint').textContent = p; };
 
   if (mode === 'loading') {
-    title.textContent = '洗牌中'; hint.textContent = '正在從 GitHub 讀取店家…'; table.replaceChildren();
+    say('洗牌中', '正在從 GitHub 讀取店家…'); table.replaceChildren();
   } else if (!list.length) {
-    title.textContent = '口袋還是空的'; hint.textContent = '放幾家吃過的店進來，就能開始抽卡。';
-    table.replaceChildren(h('div', { class: 'empty' }, h('ol', { class: 'steps' }, h('li', {}, '在 Google 地圖找到店家，按「分享」複製連結。'), h('li', {}, '貼進來，選好類型、餐別和價位。'), h('li', {}, '回到這裡翻一張牌，今天就吃它。')),
+    say('口袋還是空的', '放幾家店進來，就能開始抽。');
+    table.replaceChildren(h('div', { class: 'empty' },
+      h('ol', { class: 'steps' }, h('li', {}, '在 Google 地圖找到店家，按「分享」複製連結。'), h('li', {}, '貼進來，選好縣市、類型和餐別。'), h('li', {}, '回到這裡翻一張牌，今天就吃它。')),
       h('button', { type: 'button', class: 'btn primary w', onclick: () => openEditor() }, '新增第一家店')));
   } else if (!pool.length) {
-    title.textContent = '這樣抽不到牌'; hint.textContent = '沒有店符合這些條件。';
+    say('這樣抽不到牌', '沒有店符合這些條件。');
     table.replaceChildren(h('div', { class: 'empty' }, h('p', {}, '少選一兩個條件再試試。'),
       h('button', { type: 'button', class: 'btn primary', onclick: clearFilters }, '清除條件')));
   } else if (shown) {
-    title.textContent = '就決定是它了！'; hint.textContent = '不想吃？再抽一次也沒關係。';
+    say(play === 'duel' ? '冠軍出爐！' : '就決定是它了！', shown.status === 'want' ? '這家還沒吃過，今天去嘗鮮。' : '不想吃？再來一次也沒關係。');
     table.replaceChildren(h('article', { class: 'result', tabindex: '-1' },
       h('h2', {}, shown.name), stars(shown.rating), tags(shown),
       shown.note && h('p', { class: 'memo' }, shown.note),
-      h('p', { class: 'last' }, shown.visits.length ? `上次吃：${nice(shown.visits[0])}` : '還沒有用餐日期'),
-      h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'btn primary w', onclick: () => eatToday(shown) }, '今天吃這家'),
-        mapLink(shown),
-        h('button', { type: 'button', class: 'btn', onclick: () => { deal(); renderDraw(); table.querySelector('.card')?.focus({ preventScroll: true }); } }, '再抽一次'))));
+      h('div', { class: 'actions' }, mapLink(shown, 'btn primary'),
+        h('button', { type: 'button', class: 'btn', onclick: () => share(shown) }, '分享'),
+        h('button', { type: 'button', class: 'btn', onclick: () => { deal(); renderDraw(); focusTable(); } }, play === 'duel' ? '再比一次' : '再抽一次'))));
+  } else if (play === 'duel' && pool.length < 2) {
+    say('對手不夠', '符合條件的只有一家，至少要兩家才能對決。'); table.replaceChildren();
+  } else if (play === 'duel') {
+    const total = Math.min(3, pool.length) - 1, last = round === total;
+    say(last && total > 1 ? '最後一回合' : '這兩家，你選誰？', `第 ${round} 回合，共 ${total} 回合。點你比較想吃的那家。`);
+    const fighter = i => { const r = list.find(x => x.id === duel[i]); return h('button', { type: 'button', class: 'fighter', onclick: () => win(i) },
+      h('b', {}, r.name), stars(r.rating), h('span', { class: 'mini' }, [r.type, r.city, r.price && priceText(r.price).replace(' ', '')].filter(Boolean).join('・') || (r.status === 'want' ? '想吃' : '吃過'))); };
+    table.replaceChildren(h('div', { class: 'duel' }, fighter(0), h('i', { 'aria-hidden': 'true' }, 'VS'), fighter(1)));
   } else {
-    title.textContent = '翻一張，聽牌的'; hint.textContent = `${pool.length} 家店洗好了，挑一張翻開。`;
+    say('翻一張，聽牌的', `${pool.length} 家店洗好了，挑一張翻開。`);
     const mid = (deck.length - 1) / 2;
     table.replaceChildren(h('div', { class: 'fan' }, ...deck.map((id, i) =>
       h('button', { type: 'button', class: 'card', style: `--o:${i - mid};--a:${Math.abs(i - mid)}`, 'aria-label': `翻開第 ${i + 1} 張卡`, onclick: () => pick(id) }, h('span', {}, '？')))));
   }
 }
-/* ---------- 首頁其他內容：全部由自己的紀錄算出來 ---------- */
-const daysAgo = d => { const [y, m, x] = d.split('-').map(Number), n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(y, m - 1, x)) / 864e5); };
-const ago = d => { const n = daysAgo(d); return n <= 0 ? '今天' : n === 1 ? '昨天' : `${n} 天前`; };
+const focusTable = () => $('table').querySelector('.result, .card, .fighter')?.focus({ preventScroll: true });
+function pick(id) { result = lastId = id; renderDraw(); focusTable(); }
+/* 輸的退場，贏的留下來比下一家 */
+function win(i) {
+  duel.splice(1 - i, 1);
+  if (duel.length === 1) return pick(duel[0]);
+  round++; renderDraw(); focusTable();
+}
+function clearFilters() { sets.forEach(k => filter[k].clear()); filter.status = ''; filter.rating = 0; renderDraw(); }
+$('clearFilters').onclick = clearFilters;
+
+/* ---------- 首頁其他內容：全部由自己的店家算出來 ---------- */
 const GREETS = [
   [5, '還沒睡？來點宵夜，還是等早餐店開門。'], [10, '早安，先把早餐吃飽再說。'], [14, '中午了，肚子應該在叫了吧。'],
   [17, '下午有點嘴饞，剛好來份點心。'], [21, '忙完一天，晚餐吃好一點。'], [24, '這個時間還餓，就是宵夜時間。']];
@@ -398,103 +448,88 @@ function renderHome(list) {
   $('today').textContent = `${n.getMonth() + 1} 月 ${n.getDate()} 日，星期${'日一二三四五六'[n.getDay()]}`;
   $('greet').textContent = GREETS.find(g => n.getHours() < g[0])[1];
   if (!list.length) return $('homeMore').replaceChildren();
-  const month = iso().slice(0, 7), seen = list.filter(r => r.visits.length);
-  const times = list.reduce((a, r) => a + r.visits.filter(d => d.startsWith(month)).length, 0);
-  const fav = [...seen].sort((a, b) => b.visits.length - a.visits.length)[0];
+  const been = list.filter(r => r.status === 'been'), want = list.filter(r => r.status === 'want');
   const stat = (v, l) => h('div', {}, h('dt', {}, l), h('dd', {}, v));
   const rows = (title, lead, rs, right) => rs.length > 0 && h('div', { class: 'panel' }, h('h2', {}, title), h('p', { class: 'lead' }, lead),
     h('ul', { class: 'lines' }, ...rs.map(r => h('li', {}, h('a', { href: mapUrl(r), target: '_blank', rel: 'noopener' }, r.name), h('span', {}, right(r))))));
-  const recent = seen.filter(r => daysAgo(r.visits[0]) < 30).sort((a, b) => b.visits[0].localeCompare(a.visits[0])).slice(0, 3);
-  const longAgo = seen.filter(r => daysAgo(r.visits[0]) >= 30).sort((a, b) => a.visits[0].localeCompare(b.visits[0])).slice(0, 3);
-  const never = list.filter(r => !r.visits.length).slice(0, 3);
+  const cities = CITIES.map(c => [c, list.filter(r => r.city === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
   $('homeMore').replaceChildren(...[
     h('div', { class: 'panel' }, h('h2', {}, '我的吃貨小檔案'),
-      h('dl', { class: 'stats' }, stat(`${list.length} 家`, '口袋店家'), stat(`${times} 次`, '這個月吃過')),
-      fav && h('p', { class: 'fav' }, `最常去的是「${fav.name}」，去過 ${fav.visits.length} 次。`)),
-    rows('最近吃了這些', '剛吃過的，今天要不要換換口味？', recent, r => ago(r.visits[0])),
-    rows('好久沒去了', '超過一個月沒吃，差不多該想念了。', longAgo, r => ago(r.visits[0])),
-    rows('還沒記過日期', '收進口袋，但還沒有用餐紀錄的店。', never, r => r.type || '未分類')
+      h('dl', { class: 'stats' }, stat(`${been.length} 家`, '吃過的店'), stat(`${want.length} 家`, '想吃清單')),
+      cities.length > 0 && h('p', { class: 'fav' }, `美食地圖：${cities.map(([c, k]) => `${c} ${k} 家`).join('、')}`)),
+    rows('心頭好', '四星以上，閉著眼睛選都不會錯。', been.filter(r => r.rating >= 4).sort((a, b) => b.rating - a.rating || b.createdAt - a.createdAt).slice(0, 3), r => stars(r.rating)),
+    rows('還在等你去吃', '剛放進想吃清單的店，找一天去嘗鮮吧。', [...want].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3), r => r.city || r.type || '想吃')
   ].filter(Boolean));
 }
-function pick(id) {
-  result = lastId = id; renderDraw();
-  document.querySelector('.result')?.focus({ preventScroll: true });
-}
-function clearFilters() { filter.meals.clear(); filter.types.clear(); filter.prices.clear(); filter.rating = 0; renderDraw(); }
-$('clearFilters').onclick = clearFilters;
 
-/* ---------- 店家清單 ---------- */
+/* ---------- 吃過、想吃清單 ---------- */
+function shopCard(r) {
+  const btn = (label, fn, cls = 'btn w') => h('button', { type: 'button', class: cls, 'aria-label': `${label}：${r.name}`, onclick: fn }, label);
+  return h('li', { class: 'shop' },
+    h('div', { class: 'shop-top' }, h('h2', {}, r.name), stars(r.rating)),
+    tags(r), r.note && h('p', { class: 'memo' }, r.note),
+    h('div', { class: 'actions' }, mapLink(r),
+      r.status === 'want' && btn('吃過了', () => openEditor(r, 'been'), 'btn primary w'),
+      btn('分享', () => share(r), 'btn'), btn('編輯', () => openEditor(r))));
+}
 function renderShops() {
-  const list = shops(), q = $('search').value.trim().toLowerCase(), by = $('sort').value;
+  const list = shops().filter(r => r.status === 'been'), q = $('search').value.trim().toLowerCase().replace(/臺/g, '台'), by = $('sort').value;
   $('shopTools').hidden = !list.length;
   const count = {}; list.forEach(r => { if (r.type) count[r.type] = (count[r.type] || 0) + 1; });
   const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
   $('shopSub').textContent = list.length ? `收了 ${list.length} 家` + (top && top[1] > 1 ? `，最多的是${top[0]}（${top[1]} 家）` : '') : '把吃過、想再吃的店都收進來';
-  const rows = list.filter(r => !q || [r.name, r.type, r.note, r.map].join(' ').toLowerCase().includes(q));
+  const rows = list.filter(r => !q || [r.name, r.type, r.note, r.map, r.city, ...r.areas].join(' ').toLowerCase().includes(q));
   rows.sort({
     new: (a, b) => b.createdAt - a.createdAt,
     rating: (a, b) => b.rating - a.rating || b.createdAt - a.createdAt,
-    old: (a, b) => (a.visits[0] || '').localeCompare(b.visits[0] || '')
+    name: (a, b) => byName(a.name, b.name)
   }[by]);
-  $('shopList').replaceChildren(...(rows.length ? rows.map(r => h('li', { class: 'shop' },
-    h('div', { class: 'shop-top' }, h('h2', {}, r.name), stars(r.rating)),
-    tags(r), r.note && h('p', { class: 'memo' }, r.note),
-    r.visits.length > 0 && h('p', { class: 'last' }, `吃過 ${r.visits.length} 次，上次 ${nice(r.visits[0])}`),
-    h('div', { class: 'actions' }, mapLink(r),
-      h('button', { type: 'button', class: 'btn w', onclick: () => eatToday(r) }, '今天吃了'),
-      h('button', { type: 'button', class: 'btn w', 'aria-label': `編輯${r.name}`, onclick: () => openEditor(r) }, '編輯'))))
+  $('shopList').replaceChildren(...(rows.length ? rows.map(shopCard)
     : [h('li', { class: 'empty' }, h('p', {}, list.length ? '找不到符合的店家。' : '還沒有店家。按「新增店家」，貼上 Google 地圖連結就可以開始。'))]));
+
+  const want = shops().filter(r => r.status === 'want').sort((a, b) => b.createdAt - a.createdAt);
+  $('wantSub').textContent = want.length ? `還有 ${want.length} 家等著去吃` : '看到想吃的，先收進來再說';
+  $('wantList').replaceChildren(...(want.length ? want.map(shopCard)
+    : [h('li', { class: 'empty' }, h('p', {}, '清單是空的。滑到想吃的店就按「新增想吃」，抽卡時選「嘗鮮」就會抽到。'))]));
 }
 $('search').oninput = renderShops; $('sort').onchange = renderShops;
 
-/* ---------- 紀錄 ---------- */
-function renderLog() {
-  const v = shops().flatMap(r => r.visits.map(d => ({ d, r }))).sort((a, b) => b.d.localeCompare(a.d));
-  $('logSub').textContent = v.length ? `一共記了 ${v.length} 次，最早是 ${nice(v[v.length - 1].d)}` : '每一餐都值得記一筆';
-  if (!v.length) return $('logList').replaceChildren(h('div', { class: 'empty' }, h('p', {}, '還沒有紀錄。抽到店後按「今天吃這家」，就會記在這裡。')));
-  const months = new Map();
-  for (const x of v) { const m = x.d.slice(0, 7); months.has(m) ? months.get(m).push(x) : months.set(m, [x]); }
-  const best = shops().filter(r => r.visits.length > 1).sort((a, b) => b.visits.length - a.visits.length).slice(0, 3);
-  const rank = best.length ? [h('div', { class: 'panel' }, h('h2', {}, '回訪排行榜'), h('p', { class: 'lead' }, '去過兩次以上的，都是真愛。'),
-    h('ul', { class: 'lines' }, ...best.map(r => h('li', {}, h('b', {}, r.name), h('span', {}, `${r.visits.length} 次`)))))] : [];
-  $('logList').replaceChildren(...rank, ...[...months].map(([m, xs]) => h('div', { class: 'panel month' },
-    h('h2', {}, `${+m.slice(0, 4)} 年 ${+m.slice(5)} 月`),
-    h('ul', {}, ...xs.map(({ d, r }) => h('li', {}, h('time', { datetime: d }, `${+d.slice(8)} 日`),
-      h('button', { type: 'button', onclick: () => openEditor(r) }, r.name)))))));
-}
-
 /* ---------- 編輯 ---------- */
 let editing = null, draft = null, delArmed = false;
-function openEditor(r) {
+$('i-city').append(h('option', { value: '' }, '還沒選'), ...CITIES.map(c => h('option', { value: c }, c)));
+function openEditor(r, status) {
   if (locked()) return;
   editing = r || null;
-  draft = { meals: new Set(r?.meals), price: r?.price || 0, rating: r?.rating || 0, visits: [...(r?.visits || [])] };
-  $('editorTitle').textContent = r ? '編輯店家' : '新增店家';
+  draft = { status: status || r?.status || 'been', areas: new Set(r?.areas), meals: new Set(r?.meals), price: r?.price || 0, rating: r?.rating || 0 };
+  $('editorTitle').textContent = !r ? '新增店家' : status && status !== r.status ? '吃過了，幾顆星？' : '編輯店家';
   $('i-map').value = r?.map || ''; $('i-name').value = r?.name || ''; $('i-type').value = r?.type || '';
-  $('i-note').value = r?.note || ''; $('i-date').value = ''; $('i-date').max = iso();
+  $('i-city').value = r?.city || ''; $('i-area').value = ''; $('i-note').value = r?.note || '';
   $('nameErr').hidden = true; $('i-name').removeAttribute('aria-invalid');
   $('delBtn').hidden = !r; delArmed = false; $('delBtn').textContent = '刪除這家店';
   drawForm(); $('editor').showModal(); document.querySelector('.sheet-body').scrollTop = 0;
+  if (r && status && status !== r.status) $('ratingBlock').scrollIntoView({ block: 'center' });
 }
 function drawForm() {
   const types = [...new Set([...TYPES, ...shops().map(r => r.type).filter(Boolean)])];
+  const areas = [...new Set([...AREAS, ...usedAreas(shops()), ...draft.areas])];
+  fill($('i-status'), [['been', '吃過'], ['want', '想吃']].map(([v, l]) => chip(l, draft.status === v, () => { draft.status = v; drawForm(); })));
+  $('ratingBlock').hidden = draft.status === 'want';
+  fill($('i-areas'), areas.map(a => chip(a, draft.areas.has(a), () => { draft.areas.has(a) ? draft.areas.delete(a) : draft.areas.add(a); drawForm(); })));
   fill($('typePick'), types.map(t => chip(t, $('i-type').value.trim() === t, () => { $('i-type').value = $('i-type').value.trim() === t ? '' : t; drawForm(); })));
   fill($('i-meals'), MEALS.map(m => chip(m, draft.meals.has(m), () => { draft.meals.has(m) ? draft.meals.delete(m) : draft.meals.add(m); drawForm(); })));
   fill($('i-price'), PRICES.map(([v, l]) => chip(l, draft.price === v, () => { draft.price = draft.price === v ? 0 : v; drawForm(); })));
   fill($('i-rating'), [1, 2, 3, 4, 5].map(n => chip(`${n} ★`, draft.rating === n, () => { draft.rating = draft.rating === n ? 0 : n; drawForm(); })));
-  $('dateList').replaceChildren(...draft.visits.map(d => h('li', {}, nice(d),
-    h('button', { type: 'button', 'aria-label': `移除 ${nice(d)}`, onclick: () => { draft.visits = draft.visits.filter(x => x !== d); drawForm(); } }, '✕'))));
 }
-function takeDate() {
-  const d = $('i-date').value;
-  if (d && !draft.visits.includes(d)) draft.visits = [...draft.visits, d].sort().reverse();
-  $('i-date').value = '';
-}
-$('addDate').onclick = () => { if (!$('i-date').value) return $('i-date').focus(); takeDate(); drawForm(); };
+function takeArea() { const a = $('i-area').value.trim(); if (a) draft.areas.add(a); $('i-area').value = ''; }
+$('addArea').onclick = () => { if (!$('i-area').value.trim()) return $('i-area').focus(); takeArea(); drawForm(); };
+$('i-area').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('addArea').click(); } };
 $('i-type').oninput = drawForm;
-/* 手機分享的文字常是「店名＋連結」：自動拆開，店名空白時幫忙填入 */
+/* 手機分享的文字常是「店名＋連結」：自動拆開，店名空白時幫忙填入；看得出縣市也一起填 */
 $('i-map').addEventListener('change', () => {
   const v = $('i-map').value.trim(), m = v.match(/https?:\/\/\S+/);
+  let full = v; try { full = decodeURIComponent(v); } catch {}
+  full = full.replace(/臺/g, '台');
+  if (!$('i-city').value) $('i-city').value = CITIES.find(c => c !== '國外' && full.includes(c)) || '';
   if (!m) return;
   let name = v.slice(0, m.index).split('\n').map(s => s.trim()).filter(Boolean)[0] || '';
   const p = m[0].match(/\/maps\/place\/([^/@?]+)/);
@@ -506,11 +541,12 @@ $('form').onsubmit = e => {
   e.preventDefault();
   const name = $('i-name').value.trim();
   if (!name) { $('nameErr').hidden = false; $('i-name').setAttribute('aria-invalid', 'true'); $('i-name').focus(); return; }
-  takeDate();
+  takeArea();
   const ok = put({
-    id: editing?.id || newId(), createdAt: editing?.createdAt || Date.now(), name,
-    map: $('i-map').value.trim(), type: $('i-type').value.trim(), meals: MEALS.filter(m => draft.meals.has(m)),
-    price: draft.price, rating: draft.rating, note: $('i-note').value.trim(), visits: draft.visits
+    id: editing?.id || newId(), createdAt: editing?.createdAt || Date.now(), name, status: draft.status,
+    map: $('i-map').value.trim(), city: $('i-city').value, areas: [...draft.areas],
+    type: $('i-type').value.trim(), meals: MEALS.filter(m => draft.meals.has(m)),
+    price: draft.price, rating: draft.status === 'want' ? 0 : draft.rating, note: $('i-note').value.trim()
   });
   $('editor').close(); if (ok) toast(`已儲存${name}`);
 };
@@ -522,6 +558,7 @@ $('delBtn').onclick = () => {
 };
 $('closeEditor').onclick = () => $('editor').close();
 $('addBtn').onclick = () => openEditor();
+$('addWant').onclick = () => openEditor(null, 'want');
 
 /* ---------- 備份 ---------- */
 const exported = () => { dirty = false; renderSet(); };
@@ -650,7 +687,7 @@ function go(tab) {
   scrollTo(0, 0);
 }
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
-function render() { renderDraw(); renderShops(); renderLog(); renderSet(); }
+function render() { renderDraw(); renderShops(); renderSet(); }
 
 go('draw'); load();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

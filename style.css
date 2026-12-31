@@ -332,7 +332,7 @@ main > .view { padding-top: 26px; }
 .theme[aria-pressed="true"] { border: var(--line); padding: 7px 7px 9px; box-shadow: var(--pop); }
 .swatch { display: flex; height: 54px; margin-bottom: 8px; border-radius: 11px; overflow: hidden; }
 .swatch i { flex: 1; } .swatch i:first-child { flex: 2; }
-#festMode, #festTry { margin-top: 12px; }
+#festMode, #festTry, #skyMode, #geoMode { margin-top: 12px; }
 .gap { margin-top: 22px; }
 
 /* ---------- 節日 ---------- */

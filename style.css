@@ -125,12 +125,11 @@ main {
 .stars { color: #b87400; letter-spacing: 1px; white-space: nowrap; }
 .stars i { color: #ddd0ea; font-style: normal; }
 .memo { margin-top: 10px; white-space: pre-line; overflow-wrap: anywhere; }
-.last { margin-top: 8px; color: var(--ink-2); font-size: .9rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .note { margin-top: 16px; font-size: .9rem; color: var(--ink-2); }
 .stack { display: grid; gap: 12px; margin-top: 14px; }
 .empty { text-align: center; padding: 4px 8px 12px; }
-#logList > .empty, .shops > .empty { padding: 26px 12px; }
+.shops > .empty { padding: 26px 12px; }
 .empty .btn { margin-top: 16px; }
 
 /* ---------- 店家 ---------- */
@@ -144,12 +143,6 @@ textarea { resize: vertical; display: block; }
 ::placeholder { color: #7d6b98; opacity: 1; }
 .shops { display: grid; gap: 14px; }
 .shop h2 { overflow-wrap: anywhere; min-width: 0; }
-
-/* ---------- 紀錄 ---------- */
-.month ul { margin-top: 8px; }
-.month li { display: grid; grid-template-columns: 3.6em 1fr; align-items: center; border-top: 2px dashed #d9c8f0; }
-.month time { color: var(--ink-2); }
-.month li button { min-height: 48px; border: 0; background: none; text-align: left; overflow-wrap: anywhere; padding: 4px 0; }
 
 /* ---------- 底部選單 ---------- */
 .tabs {
@@ -174,16 +167,13 @@ dialog form { display: flex; flex-direction: column; max-height: 92dvh; }
 .sheet-body { padding: 4px 18px 22px; overflow-y: auto; overscroll-behavior: contain; }
 .sheet-foot { padding: 12px 18px calc(16px + var(--safe-b)); border-top: 2px dashed #d9c8f0; }
 .field { display: block; margin-top: 18px; }
-.field > input, .field > textarea, .date-row { margin-top: 6px; }
+.field > input, .field > textarea, .field > select { margin-top: 6px; }
 #typePick { margin-top: 10px; }
 fieldset { border: 0; padding: 0; margin-top: 18px; min-width: 0; }
 legend { padding: 0; margin-bottom: 8px; }
 .error { color: var(--danger); margin-top: 6px; }
 [aria-invalid] { border-color: var(--danger) !important; }
-.date-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-.dates { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.dates li { display: flex; align-items: center; background: var(--lav-soft); border-radius: 12px; padding-left: 12px; }
-.dates button { width: 42px; height: 42px; border: 0; background: none; }
+.add-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 10px; }
 
 .toast {
   position: fixed; z-index: 9; left: 50%; bottom: calc(92px + var(--safe-b)); transform: translate(-50%, 12px);
@@ -216,7 +206,7 @@ legend { padding: 0; margin-bottom: 8px; }
 .lines li { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 6px 0; border-top: 2px dashed #d9c8f0; }
 .lines a, .lines b { flex: 1; font-weight: 400; color: inherit; overflow-wrap: anywhere; text-underline-offset: 4px; text-decoration-color: var(--lav); }
 .lines a { display: flex; align-items: center; min-height: 40px; text-decoration-line: underline; }
-.lines span { color: var(--ink-2); white-space: nowrap; font-size: .95rem; }
+.lines span:not(.stars) { color: var(--ink-2); white-space: nowrap; font-size: .95rem; }
 .steps { padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; margin-top: 12px; text-align: left; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--night); color: var(--butter); }
@@ -230,3 +220,18 @@ legend { padding: 0; margin-bottom: 8px; }
 }
 .banner .btn { flex: none; }
 .readonly .w { display: none; }
+
+/* ---------- 玩法切換、三選一對決 ---------- */
+.seg { display: flex; gap: 4px; width: fit-content; margin: 0 auto 18px; padding: 4px; border-radius: 999px; background: var(--night); }
+.seg button { min-height: 44px; padding: 4px 18px; border: 0; border-radius: 999px; background: none; color: var(--lav-soft); }
+.seg [aria-pressed="true"] { background: var(--butter); color: var(--ink); }
+.duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.duel > i { font-style: normal; font-size: 1.3rem; }
+.fighter {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; align-self: stretch;
+  min-height: 168px; padding: 16px 10px; border: var(--line); border-radius: 20px; background: var(--cream); box-shadow: var(--pop);
+  animation: turn .35s ease-out;
+}
+.fighter b { font-weight: 400; font-size: 1.25rem; line-height: 1.35; overflow-wrap: anywhere; }
+.fighter .mini { color: var(--ink-2); font-size: .9rem; }
+.fighter:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }

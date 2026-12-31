@@ -46,11 +46,23 @@
 <symbol id="ic-zongzi" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M24 8c-2-4 2-4 0-7"/><path fill="#7fb069" d="M24 7c3 0 5 2 7 5l12 22c2 4 0 7-4 7H9c-4 0-6-3-4-7l12-22c2-3 4-5 7-5Z"/><path fill="none" d="M11 24c9 5 17 5 26 0M24 8c-3 11-3 22 0 33"/></g></symbol>
 <symbol id="ic-mooncake" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#d98f3f" d="M24 6c4-3 8 0 9 3 5 0 8 4 7 8 4 3 4 9 0 12 1 5-3 8-7 8-2 5-6 6-9 4-3 2-7 1-9-4-4 0-8-3-7-8-4-3-4-9 0-12-1-4 2-8 7-8 1-3 5-6 9-3Z"/><circle cx="24" cy="24" r="10" fill="#ffce5c"/><path fill="none" d="M24 17v14M17 24h14"/></g></symbol>
 <symbol id="ic-pumpkin" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M24 13c0-5 2-7 5-8"/><ellipse cx="24" cy="28" rx="19" ry="14" fill="#f39a3d"/><path fill="none" d="M24 14c-7 8-7 20 0 28 7-8 7-20 0-28"/><path fill="#2a1c40" d="m13 26 4-5 3 5ZM28 26l3-5 4 5ZM15 31c6 4 12 4 18 0-3 7-15 7-18 0Z" stroke-width="1"/></g></symbol>
-<symbol id="ic-snow" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#e8f4ff"><path d="M24 5v38M7.500 14.500l33 19M40.500 14.500l-33 19M19 8l5 5 5-5M19 40l5-5 5 5M8 21l7-2-2-7M40 27l-7 2 2 7M40 21l-7-2 2-7M8 27l7 2-2 7"/></g></g></symbol>
+<symbol id="ic-snow" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#8dbbea"><path d="M24 5v38M7.500 14.500l33 19M40.500 14.500l-33 19M19 8l5 5 5-5M19 40l5-5 5 5M8 21l7-2-2-7M40 27l-7 2 2 7M40 21l-7-2 2-7M8 27l7 2-2 7"/></g></g></symbol>
 <symbol id="ic-tree" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#9a5733" d="M20 37h8v7h-8Z"/><path fill="#6fae6d" d="M24 7 34 20h-4l8 9h-4l6 9H8l6-9h-4l8-9h-4Z"/><circle cx="20" cy="26" r="2" fill="#ef6f5e"/><circle cx="28" cy="32" r="2" fill="#ffce5c"/><path fill="#ffce5c" stroke-width="2" d="m24 2 1.500 3.500 3.500.500-2.500 2.500.500 3.500-3-2-3 2 .500-3.500L19 6l3.500-.500Z"/></g></symbol>
+<symbol id="ic-egg" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf8" d="M25 7c9-1 12 7 15 12 4 7 0 13-5 14-4 1-5 7-13 8-9 1-17-5-17-14 0-8 5-9 8-13 3-4 6-6 12-7Z"/><circle cx="23" cy="24" r="8" fill="#ffb52e"/><path fill="none" stroke="#fff" d="M19 22c0-2 2-3 3-3"/></g></symbol>
+<symbol id="ic-toast" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#c98245" d="M12 8h24c6 0 9 4 8 8-.500 2-2 4-4 5v17c0 2-1 3-3 3H11c-2 0-3-1-3-3V21c-2-1-3.500-3-4-5-1-4 2-8 8-8Z"/><path fill="#ffe2ad" stroke="none" d="M13 12h22c4 0 5 4 1 7v18H12V19c-4-3-3-7 1-7Z"/><path fill="#ffce5c" stroke-width="2" d="m19 21 9-2 2 8-9 2Z"/></g></symbol>
 </defs></svg>
 
+<!-- 天空：顏色與日月位置由程式依時間計算 -->
+<div class="heaven" aria-hidden="true">
+  <div class="dots"></div>
+  <div class="sun"></div>
+  <svg class="moon" viewBox="0 0 48 48"><path fill="#fff1c9" d="M30 4a21 21 0 1 0 14 29A18 18 0 0 1 30 4Z"/></svg>
+  <svg class="cloud c1" viewBox="0 0 120 50"><path fill="#fff" d="M22 46a16 16 0 0 1-1-32 24 24 0 0 1 44-5 18 18 0 0 1 28 10 14 14 0 0 1 5 27Z"/></svg><svg class="cloud c2" viewBox="0 0 120 50"><path fill="#fff" d="M22 46a16 16 0 0 1-1-32 24 24 0 0 1 44-5 18 18 0 0 1 28 10 14 14 0 0 1 5 27Z"/></svg><svg class="cloud c3" viewBox="0 0 120 50"><path fill="#fff" d="M22 46a16 16 0 0 1-1-32 24 24 0 0 1 44-5 18 18 0 0 1 28 10 14 14 0 0 1 5 27Z"/></svg>
+</div>
+<div class="statusbar" aria-hidden="true"></div>
+
 <main>
+  <div class="flags" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="banner" id="banner" role="status" hidden><p id="bannerText"></p><button type="button" class="btn" id="bannerBtn"></button></div>
   <!-- 抽卡 -->
@@ -58,7 +70,7 @@
     <header class="hero">
       <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><svg class="float f1" aria-hidden="true"><use href="#ic-tea"/></svg><svg class="float f2" aria-hidden="true"><use href="#ic-skewer"/></svg><svg class="float f3" aria-hidden="true"><use href="#ic-rice"/></svg><div class="fall" id="fall"></div></div>
       <div class="hero-text">
-        <p class="today" id="today"></p>
+        <p class="today"><span id="today"></span><span id="period"></span></p>
         <h1 id="h-draw">今天<br>吃什麼？</h1>
         <p class="greet" id="greet"></p>
         <p class="fest" id="festText" hidden></p>
@@ -161,6 +173,14 @@
       <h2><svg class="ico" aria-hidden="true"><use href="#ic-palette"/></svg>主題色</h2>
       <p class="lead">點一下馬上換，隨時可以換回來。</p>
       <div class="themes" id="themes"></div>
+    </div>
+    <div class="panel">
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>天空</h2>
+      <p class="lead" id="skyNow"></p>
+      <div class="chips" id="skyMode"></div>
+      <h3 class="gap"><label for="skyTry">拖拉看一天的變化</label></h3>
+      <div class="slide"><input type="range" id="skyTry" min="0" max="1439" step="1"><output id="skyTime" for="skyTry"></output></div>
+      <button type="button" class="btn" id="skyBack" hidden>結束預覽</button>
     </div>
     <div class="panel">
       <h2><svg class="ico" aria-hidden="true"><use href="#ic-lantern"/></svg>節日裝飾</h2>
@@ -798,7 +818,7 @@ $('photoFile').onchange = e => {
 /* ---------- 外觀：主題色、節日 ---------- */
 const LOOK = 'eat-today:look';
 const THEMES = [['purple', '夜市紫', '#2a1c40', '#c9a7ff', '#ffce5c'], ['berry', '草莓粉', '#4a1a33', '#ffb3cb', '#ffd873'], ['matcha', '抹茶綠', '#1f3529', '#b5d99c', '#ffd166'], ['ocean', '深夜藍', '#14233f', '#9cc8f5', '#ffc65c']];
-let look = { theme: 'purple', fest: true, ...read(LOOK, {}) }, trial = null;
+let look = { theme: 'purple', fest: true, sky: 'auto', ...read(LOOK, {}) }, trial = null;
 const saveLook = () => { try { localStorage.setItem(LOOK, JSON.stringify(look)); } catch {} renderLook(); };
 /* 農曆由瀏覽器內建曆法換算，每年自動對日期 */
 function lunar(d) {
@@ -823,14 +843,82 @@ function todayFest(now = new Date()) {
   const days = []; for (let i = -4; i <= 14; i++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12); days.push([i, `${d.getMonth() + 1}/${d.getDate()}`, lunar(d)]); }
   return FESTS.find(f => days.some(([i, solar, moon]) => i <= f.before && -i <= f.after && (f.isLunar ? moon : solar) === f.date)) || null;
 }
-const baseFloats = ['tea', 'skewer', 'rice'];
-let shownFest;
+
+let shownFest, floatSig = '';
+/* 漂浮小圖：先淡出，換圖，再淡入 */
+function setFloats(icons) {
+  const sig = icons.join(); if (sig === floatSig) return;
+  const first = !floatSig, els = document.querySelectorAll('.float'); floatSig = sig;
+  const swap = () => { if (floatSig !== sig) return; els.forEach((el, i) => { el.firstElementChild.setAttribute('href', '#ic-' + icons[i]); el.classList.remove('fade'); }); };
+  if (first) return swap();
+  els.forEach(el => el.classList.add('fade')); setTimeout(swap, 900);
+}
+
+/* ---------- 天空：依日出日落連續變化 ---------- */
+/* 台灣中部（北緯 24.1、東經 120.7）的日出日落，單位是台灣時間當天第幾分鐘 */
+function sunTimes(now) {
+  const tw = new Date(now.getTime() + 288e5), rad = Math.PI / 180;
+  const n = Math.floor((Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), tw.getUTCDate()) - Date.UTC(tw.getUTCFullYear(), 0, 0)) / 864e5);
+  const b = 2 * Math.PI * (n - 81) / 364, eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+  const dec = 23.45 * Math.sin(2 * Math.PI * (284 + n) / 365) * rad, lat = 24.1 * rad;
+  const half = 4 * Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(dec)) - Math.tan(lat) * Math.tan(dec)) / rad;
+  const noon = 720 + 4 * (120 - 120.7) - eot;
+  return { rise: noon - half, set: noon + half };
+}
+const minuteNow = () => { const d = new Date(Date.now() + 288e5); return d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60; };
+const clock = m => `${pad(Math.floor(m / 60) % 24)}:${pad(Math.floor(m % 60))}`;
+const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const hex = a => '#' + a.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+const lum = c => rgb(c).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((t, x, i) => t + x * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const clamp = x => Math.max(0, Math.min(1, x));
+const PERIODS = {
+  morning: { name: '早餐車', icons: ['toast', 'egg', 'rice'] },
+  day: { name: '野餐日', icons: ['burger', 'tea', 'pizza'] },
+  dusk: { name: '黃昏市集', icons: ['skewer', 'noodle', 'tea'] },
+  night: { name: '夜市', icons: ['tea', 'skewer', 'rice'] }
+};
+let period = PERIODS.night, skyTrial = null;
+function skyAt(t, { rise: R, set: S }, night) {
+  /* 每個節點：[時間, 天頂色, 地平線色, 白天程度, 夜晚程度]，兩點之間平滑混色 */
+  const stops = [[R - 75, night, night, 0, 1], [R - 25, '#4d3b7a', '#c07a94', 0, .4], [R + 12, '#f2b3a0', '#ffdca8', .2, 0], [R + 70, '#ffe7ab', '#fff5da', .6, 0], [R + 210, '#93d5f5', '#e6f7ff', 1, 0],
+    [S - 120, '#93d5f5', '#e6f7ff', 1, 0], [S - 50, '#ffcf94', '#ffe9c4', .5, 0], [S, '#8a4180', '#ff9f70', .05, .1], [S + 28, '#4c2f6b', '#a4567f', 0, .6], [S + 60, night, night, 0, 1]];
+  let i = stops.findIndex(x => t < x[0]);
+  const [p, q] = i <= 0 ? [stops[0], stops[0]] : [stops[i - 1], stops[i]];
+  const k = p === q ? 0 : (t - p[0]) / (q[0] - p[0]), mix = (a, b) => hex(rgb(a).map((x, j) => x + (rgb(b)[j] - x) * k));
+  return { top: mix(p[1], q[1]), low: mix(p[2], q[2]), day: p[3] + (q[3] - p[3]) * k, night: p[4] + (q[4] - p[4]) * k };
+}
+function renderSky() {
+  const sun = sunTimes(new Date()), { rise: R, set: S } = sun, root = document.documentElement.style;
+  const t = skyTrial ?? (look.sky === 'day' ? (R + S) / 2 : look.sky === 'night' ? 0 : minuteNow());
+  const theme = THEMES.find(x => x[0] === look.theme) || THEMES[0], a = skyAt(t, sun, theme[2]);
+  const ink = '#1a0f2b', cream = '#ffffff', dark = contrast(a.top, ink) > contrast(a.top, cream);
+  const pick = c => dark ? ink : contrast(a.top, c) >= 5 ? c : cream;
+  const p = clamp((t - R) / (S - R)), q = ((t - S + 1440) % 1440) / (R - S + 1440);
+  const set = { '--sky-top': a.top, '--sky-low': a.low, '--sky-text': dark ? ink : cream, '--sky-title': pick(theme[4]), '--sky-sub': pick(theme[3]), '--day': a.day.toFixed(3), '--dark': a.night.toFixed(3),
+    '--sun-x': (6 + 86 * p).toFixed(2), '--sun-y': (250 - 190 * Math.sin(Math.PI * p)).toFixed(1), '--sun-o': Math.min(clamp((t - R + 10) / 35), clamp((S + 15 - t) / 35)).toFixed(3), '--sun-w': clamp(1 - Math.min(t - R, S - t) / 130).toFixed(3),
+    '--moon-x': (54 + 34 * clamp(q)).toFixed(2), '--moon-y': (84 - 46 * Math.sin(Math.PI * clamp(q))).toFixed(1) };
+  for (const k in set) root.setProperty(k, set[k]);
+  document.querySelector('meta[name="theme-color"]').content = a.top;
+  period = PERIODS[t < R - 30 || t >= S + 40 ? 'night' : t < R + 210 ? 'morning' : t < S - 90 ? 'day' : 'dusk'];
+  $('period').textContent = '・' + period.name;
+  $('skyNow').textContent = `今天日出 ${clock(R)}，日落 ${clock(S)}（以台灣中部計算）。`;
+  $('skyTime').textContent = `${clock(t)} ${period.name}`;
+  if (document.activeElement !== $('skyTry') || skyTrial === null) $('skyTry').value = Math.floor(t);
+  $('skyBack').hidden = skyTrial === null;
+  renderFest();
+}
+$('skyTry').oninput = e => { skyTrial = +e.target.value; document.documentElement.classList.add('drag'); renderSky(); };
+$('skyTry').onchange = () => document.documentElement.classList.remove('drag');
+$('skyBack').onclick = () => { skyTrial = null; renderSky(); };
+setInterval(renderSky, 20000);
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 function renderFest() {
   const f = trial || (look.fest ? todayFest() : null);
+  setFloats(f ? f.icons : period.icons);
   if (f === shownFest) return;
   shownFest = f;
   $('festText').hidden = !f; $('festText').textContent = f ? f.say : '';
-  document.querySelectorAll('.float use').forEach((el, i) => el.setAttribute('href', '#ic-' + (f ? f.icons : baseFloats)[i]));
   $('fall').replaceChildren(...(f ? Array.from({ length: 9 }, (_, i) => {
     const el = ico(f.icons[i % 3], 'drop');
     el.style.cssText = `left:${(i * 37 + 5) % 96}%;width:${16 + (i * 5) % 11}px;animation-duration:${7 + (i * 3) % 5}s;animation-delay:-${i * 1.3}s`;
@@ -839,14 +927,14 @@ function renderFest() {
 }
 function renderLook() {
   document.documentElement.dataset.theme = look.theme;
-  document.querySelector('meta[name="theme-color"]').content = (THEMES.find(t => t[0] === look.theme) || THEMES[0])[2];
   fill($('themes'), THEMES.map(([id, name, ...c]) => h('button', { type: 'button', class: 'theme', 'aria-pressed': String(look.theme === id), onclick: () => { look.theme = id; saveLook(); } },
     h('span', { class: 'swatch' }, ...c.map(x => h('i', { style: `background:${x}` }))), name)));
+  fill($('skyMode'), [['auto', '自動'], ['day', '固定白天'], ['night', '固定夜晚']].map(([v, l]) => chip(l, look.sky === v, () => { look.sky = v; skyTrial = null; saveLook(); })));
   const now = todayFest();
   $('festNow').textContent = now ? `現在是${now.name}期間。` : '現在沒有節日，會顯示平常的夜市裝飾。';
   fill($('festMode'), [[true, '依日期自動裝飾'], [false, '關閉']].map(([v, l]) => chip(l, look.fest === v, () => { look.fest = v; trial = null; saveLook(); })));
   fill($('festTry'), FESTS.map(f => chip(f.name, trial === f, () => { trial = trial === f ? null : f; renderLook(); if (trial) go('draw'); }, f.icons[0])));
-  renderFest();
+  renderSky();
 }
 /* 跨過午夜再回到網頁時，節日跟著更新 */
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderLook(); });

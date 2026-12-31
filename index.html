@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('eat-today:look')).theme; } catch {}</script>
 </head>
 <body>
 
@@ -35,6 +36,18 @@
 <symbol id="ic-box" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#e0a068" d="M6 16 24 7l18 9v18l-18 9-18-9Z"/><path fill="none" d="m6 16 18 9 18-9M24 25v18"/><path fill="#ffce5c" d="m14 12 18 9v7l5-3v-6L19 9.500Z"/></g></symbol>
 <symbol id="ic-frame" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce5c" d="M6 9h36v30H6Z"/><path fill="#c9a7ff" d="M12 15h24v18H12Z"/><path fill="#fff8ec" d="m12 33 8-10 6 6 4-4 6 8Z"/><circle cx="30" cy="20" r="2" fill="#ffce5c"/></g></symbol>
 <symbol id="ic-ticket" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff8ec" d="M9 6h24l7 7v29H9Z"/><path fill="none" d="M16 17h14M16 24h16M16 31h10"/></g></symbol>
+<symbol id="ic-paw" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g fill="#e0a068"><path d="M24 23c7 0 13 6 13 12 0 5-4 7-8 6-3-1-7-1-10 0-4 1-8-1-8-6 0-6 6-12 13-12Z"/><ellipse cx="9" cy="22" rx="4" ry="5.500"/><ellipse cx="18" cy="13" rx="4.500" ry="6.500"/><ellipse cx="30" cy="13" rx="4.500" ry="6.500"/><ellipse cx="39" cy="22" rx="4" ry="5.500"/></g><path fill="#fff1dc" stroke="none" d="M24 28c4 0 7 3 7 6s-3 3-7 2c-4 1-7 1-7-2s3-6 7-6Z"/></g></symbol>
+<symbol id="ic-gear" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce5c" d="m20 5 8 0 1 5 4 2 5-2 4 7-4 4v5l4 4-4 7-5-2-4 2-1 5h-8l-1-5-4-2-5 2-4-7 4-4v-5l-4-4 4-7 5 2 4-2Z"/><circle cx="24" cy="24" r="6" fill="#fff8ec"/></g></symbol>
+<symbol id="ic-palette" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff8ec" d="M24 6c11 0 19 7 19 16 0 7-5 9-10 8-4-1-6 2-4 5 2 4-1 7-5 7C13 42 5 34 5 24S13 6 24 6Z"/><g stroke-width="2"><circle cx="15" cy="21" r="3.500" fill="#f58f7c"/><circle cx="24" cy="14" r="3.500" fill="#ffce5c"/><circle cx="34" cy="19" r="3.500" fill="#9ccb86"/><circle cx="16" cy="31" r="3.500" fill="#9cc8f5"/></g></g></symbol>
+<symbol id="ic-bolt" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce5c" d="M29 3 9 27h12l-4 18 22-26H26Z"/></g></symbol>
+<symbol id="ic-lantern" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M24 3v6M24 38v7M20 45v-5M28 45v-5"/><ellipse cx="24" cy="24" rx="17" ry="13" fill="#ef5b4c"/><path fill="none" d="M24 11c-9 7-9 19 0 26 9-7 9-19 0-26"/><path fill="#ffce5c" d="M17 9h14v4H17ZM17 35h14v4H17Z"/></g></symbol>
+<symbol id="ic-firework" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g fill="none"><path stroke="#ffce5c" d="M24 15V5M24 43V33M33 24h10M5 24h10M30.500 17.500l7-7M10.500 37.500l7-7M30.500 30.500l7 7M10.500 10.500l7 7"/></g><circle cx="24" cy="24" r="4" fill="#f58f7c"/></g></symbol>
+<symbol id="ic-tangyuan" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="19" r="7" fill="#fffdf8"/><circle cx="31" cy="19" r="7" fill="#ffc1c9"/><circle cx="24" cy="15" r="7" fill="#fffdf8"/><path fill="#9cc8f5" d="M5 23h38c0 11-7 18-14 18H19C12 41 5 34 5 23Z"/></g></symbol>
+<symbol id="ic-zongzi" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M24 8c-2-4 2-4 0-7"/><path fill="#7fb069" d="M24 7c3 0 5 2 7 5l12 22c2 4 0 7-4 7H9c-4 0-6-3-4-7l12-22c2-3 4-5 7-5Z"/><path fill="none" d="M11 24c9 5 17 5 26 0M24 8c-3 11-3 22 0 33"/></g></symbol>
+<symbol id="ic-mooncake" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#d98f3f" d="M24 6c4-3 8 0 9 3 5 0 8 4 7 8 4 3 4 9 0 12 1 5-3 8-7 8-2 5-6 6-9 4-3 2-7 1-9-4-4 0-8-3-7-8-4-3-4-9 0-12-1-4 2-8 7-8 1-3 5-6 9-3Z"/><circle cx="24" cy="24" r="10" fill="#ffce5c"/><path fill="none" d="M24 17v14M17 24h14"/></g></symbol>
+<symbol id="ic-pumpkin" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M24 13c0-5 2-7 5-8"/><ellipse cx="24" cy="28" rx="19" ry="14" fill="#f39a3d"/><path fill="none" d="M24 14c-7 8-7 20 0 28 7-8 7-20 0-28"/><path fill="#2a1c40" d="m13 26 4-5 3 5ZM28 26l3-5 4 5ZM15 31c6 4 12 4 18 0-3 7-15 7-18 0Z" stroke-width="1"/></g></symbol>
+<symbol id="ic-snow" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#e8f4ff"><path d="M24 5v38M7.500 14.500l33 19M40.500 14.500l-33 19M19 8l5 5 5-5M19 40l5-5 5 5M8 21l7-2-2-7M40 27l-7 2 2 7M40 21l-7-2 2-7M8 27l7 2-2 7"/></g></g></symbol>
+<symbol id="ic-tree" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#9a5733" d="M20 37h8v7h-8Z"/><path fill="#6fae6d" d="M24 7 34 20h-4l8 9h-4l6 9H8l6-9h-4l8-9h-4Z"/><circle cx="20" cy="26" r="2" fill="#ef6f5e"/><circle cx="28" cy="32" r="2" fill="#ffce5c"/><path fill="#ffce5c" stroke-width="2" d="m24 2 1.500 3.500 3.500.500-2.500 2.500.500 3.500-3-2-3 2 .500-3.500L19 6l3.500-.500Z"/></g></symbol>
 </defs></svg>
 
 <main>
@@ -43,11 +56,12 @@
   <!-- 抽卡 -->
   <section class="view" id="view-draw" aria-labelledby="h-draw">
     <header class="hero">
-      <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><svg class="float f1" aria-hidden="true"><use href="#ic-tea"/></svg><svg class="float f2" aria-hidden="true"><use href="#ic-skewer"/></svg><svg class="float f3" aria-hidden="true"><use href="#ic-rice"/></svg></div>
+      <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><svg class="float f1" aria-hidden="true"><use href="#ic-tea"/></svg><svg class="float f2" aria-hidden="true"><use href="#ic-skewer"/></svg><svg class="float f3" aria-hidden="true"><use href="#ic-rice"/></svg><div class="fall" id="fall"></div></div>
       <div class="hero-text">
         <p class="today" id="today"></p>
         <h1 id="h-draw">今天<br>吃什麼？</h1>
         <p class="greet" id="greet"></p>
+        <p class="fest" id="festText" hidden></p>
       </div>
       <div class="mascot" data-mascot></div>
     </header>
@@ -139,6 +153,24 @@
       <p class="note">照片會一起寫進 restaurants.json，上傳 GitHub 後換裝置也看得到。網頁圖示和主畫面圖示也會跟著換；已加到主畫面的，要刪掉重新加入才會更新。去背的 PNG 效果最好。</p>
     </div>
   </section>
+
+  <!-- 外觀設定 -->
+  <section class="view" id="view-look" aria-labelledby="h-look" hidden>
+    <div class="view-head"><svg class="badge" aria-hidden="true"><use href="#ic-gear"/></svg><div><h1 id="h-look">設定</h1><p class="sub">外觀只記在這台裝置，不會寫進 JSON</p></div></div>
+    <div class="panel">
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-palette"/></svg>主題色</h2>
+      <p class="lead">點一下馬上換，隨時可以換回來。</p>
+      <div class="themes" id="themes"></div>
+    </div>
+    <div class="panel">
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-lantern"/></svg>節日裝飾</h2>
+      <p class="lead" id="festNow"></p>
+      <div class="chips" id="festMode"></div>
+      <h3 class="gap">先看看效果</h3>
+      <p class="lead">選一個節日，會帶你到首頁預覽；重新開啟網站就恢復。</p>
+      <div class="chips" id="festTry"></div>
+    </div>
+  </section>
 </main>
 
 <nav class="tabs" aria-label="主選單">
@@ -146,6 +178,7 @@
   <button type="button" data-tab="shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 8.5 0 0 1-6 8H9a9 8.5 0 0 1-6-8Z"/><path d="M8 8c-1-2 1-2 0-4M12.500 8c-1-2 1-2 0-4M17 8c-1-2 1-2 0-4"/></svg>店家</button>
   <button type="button" data-tab="want"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15.500 3 12 3 8.800A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.800C21 12 19 15.500 12 20Z"/></svg>想吃</button>
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>備份<i class="dot" id="dirtyDot" hidden></i></button>
+  <button type="button" data-tab="look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg>設定</button>
 </nav>
 
 <!-- 新增／編輯 -->
@@ -459,7 +492,7 @@ function renderDraw() {
       shown.note && h('p', { class: 'memo' }, shown.note),
       h('div', { class: 'actions' }, mapLink(shown, 'btn primary'),
         h('button', { type: 'button', class: 'btn', onclick: () => share(shown) }, '分享'),
-        h('button', { type: 'button', class: 'btn', onclick: () => { deal(); renderDraw(); focusTable(); } }, play === 'duel' ? '再比一次' : '再抽一次'))));
+        h('button', { type: 'button', class: 'btn', onclick: () => { deal(); mixing = play === 'card' && deck.length > 1; renderDraw(); mixing = false; focusTable(); const fan = table.querySelector('.mix'); if (fan) setTimeout(() => { fan.className = 'fan mixed'; }, calm.matches ? 0 : 1250); } }, play === 'duel' ? '再比一次' : '再抽一次'))));
   } else if (play === 'duel' && pool.length < 2) {
     say('對手不夠', '符合條件的只有一家，至少要兩家才能對決。'); table.replaceChildren();
   } else if (play === 'duel') {
@@ -467,25 +500,35 @@ function renderDraw() {
     say(last && total > 1 ? '最後一回合' : '這兩家，你選誰？', `第 ${round} 回合，共 ${total} 回合。點你比較想吃的那家。`);
     const fighter = i => { const r = list.find(x => x.id === duel[i]); return h('button', { type: 'button', class: 'fighter', onclick: () => win(i) },
       dish(r), h('b', {}, r.name), stars(r.rating), h('span', { class: 'mini' }, [r.type, r.city, r.price && priceText(r.price).replace(' ', '')].filter(Boolean).join('・') || (r.status === 'want' ? '想吃' : '吃過'))); };
-    table.replaceChildren(h('div', { class: 'duel' }, fighter(0), h('i', { 'aria-hidden': 'true' }, 'VS'), fighter(1)));
+    table.replaceChildren(h('div', { class: 'duel' }, fighter(0), h('div', { class: 'vs', 'aria-hidden': 'true' }, ico('bolt', 'bolt'), h('b', {}, 'VS')), fighter(1)));
   } else {
     say('翻一張，聽牌的', `${pool.length} 家店洗好了，挑一張翻開。`);
     const mid = (deck.length - 1) / 2;
-    table.replaceChildren(h('div', { class: 'fan' }, ...deck.map((id, i) =>
-      h('button', { type: 'button', class: 'card', style: `--o:${i - mid};--a:${Math.abs(i - mid)}`, 'aria-label': `翻開第 ${i + 1} 張卡`, onclick: () => pick(id) }, h('span', {}, ico('bowl', 'back'))))));
+    table.replaceChildren(h('div', { class: mixing ? 'fan mix' : 'fan' }, ...deck.map((id, i) =>
+      h('button', { type: 'button', class: 'card', style: `--o:${i - mid};--a:${Math.abs(i - mid)}`, 'aria-label': `翻開第 ${i + 1} 張卡`, onclick: () => pick(id) }, h('span', {}, ico('paw', 'back'))))));
   }
 }
 const focusTable = () => $('table').querySelector('.result, .card, .fighter')?.focus({ preventScroll: true });
-let fresh = false;
+let fresh = false, mixing = false;
 function pick(id) {
   result = lastId = id; fresh = true; renderDraw(); fresh = false; focusTable();
   const m = document.querySelector('.hero .mascot'); m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump');
 }
 /* 輸的退場，贏的留下來比下一家 */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function win(i) {
-  duel.splice(1 - i, 1);
-  if (duel.length === 1) return pick(duel[0]);
-  round++; renderDraw(); focusTable();
+  const now = duel, box = document.querySelector('.duel');
+  if (box.classList.contains('done')) return;
+  const next = () => {
+    if (duel !== now || play !== 'duel') return;       // 動畫途中改了條件或玩法
+    duel.splice(1 - i, 1);
+    if (duel.length === 1) return pick(duel[0]);
+    round++; renderDraw(); focusTable();
+  };
+  if (calm.matches) return next();
+  const cards = box.querySelectorAll('.fighter');
+  box.classList.add('done'); cards[i].classList.add('won'); cards[1 - i].classList.add('lost', i ? 'to-left' : 'to-right');
+  setTimeout(next, 620);
 }
 function clearFilters() { sets.forEach(k => filter[k].clear()); filter.status = ''; filter.rating = 0; renderDraw(); }
 $('clearFilters').onclick = clearFilters;
@@ -752,6 +795,62 @@ $('photoFile').onchange = e => {
   img.src = url;
 };
 
+/* ---------- 外觀：主題色、節日 ---------- */
+const LOOK = 'eat-today:look';
+const THEMES = [['purple', '夜市紫', '#2a1c40', '#c9a7ff', '#ffce5c'], ['berry', '草莓粉', '#4a1a33', '#ffb3cb', '#ffd873'], ['matcha', '抹茶綠', '#1f3529', '#b5d99c', '#ffd166'], ['ocean', '深夜藍', '#14233f', '#9cc8f5', '#ffc65c']];
+let look = { theme: 'purple', fest: true, ...read(LOOK, {}) }, trial = null;
+const saveLook = () => { try { localStorage.setItem(LOOK, JSON.stringify(look)); } catch {} renderLook(); };
+/* 農曆由瀏覽器內建曆法換算，每年自動對日期 */
+function lunar(d) {
+  try {
+    const p = new Intl.DateTimeFormat('en-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(d), g = t => p.find(x => x.type === t)?.value;
+    return `${g('month')}/${g('day')}`;
+  } catch { return ''; }
+}
+/* 名稱、農曆？、日期、提早幾天、延後幾天、問候、三個圖示 */
+const FESTS = [
+  ['農曆新年', 1, '1/1', 7, 4, '新年快樂，圍爐吃飽飽！', ['lantern', 'firework', 'bowl']],
+  ['元宵節', 1, '1/15', 2, 0, '元宵快樂，來碗湯圓吧！', ['tangyuan', 'lantern', 'star']],
+  ['端午節', 1, '5/5', 7, 0, '端午安康，粽子吃了沒？', ['zongzi', 'star', 'zongzi']],
+  ['七夕', 1, '7/7', 2, 0, '七夕快樂，今晚吃浪漫一點。', ['heart', 'star', 'heart']],
+  ['中秋節', 1, '8/15', 10, 0, '中秋快樂，月餅配烤肉！', ['mooncake', 'star', 'skewer']],
+  ['元旦', 0, '1/1', 3, 0, '新年快樂，跨年要吃什麼？', ['firework', 'star', 'firework']],
+  ['情人節', 0, '2/14', 4, 0, '情人節快樂，約喜歡的人吃飯。', ['heart', 'star', 'heart']],
+  ['萬聖節', 0, '10/31', 10, 0, '不給糖就吃光你的口袋店家！', ['pumpkin', 'star', 'pumpkin']],
+  ['聖誕節', 0, '12/25', 14, 0, '聖誕快樂，今天吃大餐！', ['snow', 'tree', 'snow']]
+].map(([name, isLunar, date, before, after, say, icons]) => ({ name, isLunar, date, before, after, say, icons }));
+function todayFest(now = new Date()) {
+  const days = []; for (let i = -4; i <= 14; i++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12); days.push([i, `${d.getMonth() + 1}/${d.getDate()}`, lunar(d)]); }
+  return FESTS.find(f => days.some(([i, solar, moon]) => i <= f.before && -i <= f.after && (f.isLunar ? moon : solar) === f.date)) || null;
+}
+const baseFloats = ['tea', 'skewer', 'rice'];
+let shownFest;
+function renderFest() {
+  const f = trial || (look.fest ? todayFest() : null);
+  if (f === shownFest) return;
+  shownFest = f;
+  $('festText').hidden = !f; $('festText').textContent = f ? f.say : '';
+  document.querySelectorAll('.float use').forEach((el, i) => el.setAttribute('href', '#ic-' + (f ? f.icons : baseFloats)[i]));
+  $('fall').replaceChildren(...(f ? Array.from({ length: 9 }, (_, i) => {
+    const el = ico(f.icons[i % 3], 'drop');
+    el.style.cssText = `left:${(i * 37 + 5) % 96}%;width:${16 + (i * 5) % 11}px;animation-duration:${7 + (i * 3) % 5}s;animation-delay:-${i * 1.3}s`;
+    return el;
+  }) : []));
+}
+function renderLook() {
+  document.documentElement.dataset.theme = look.theme;
+  document.querySelector('meta[name="theme-color"]').content = (THEMES.find(t => t[0] === look.theme) || THEMES[0])[2];
+  fill($('themes'), THEMES.map(([id, name, ...c]) => h('button', { type: 'button', class: 'theme', 'aria-pressed': String(look.theme === id), onclick: () => { look.theme = id; saveLook(); } },
+    h('span', { class: 'swatch' }, ...c.map(x => h('i', { style: `background:${x}` }))), name)));
+  const now = todayFest();
+  $('festNow').textContent = now ? `現在是${now.name}期間。` : '現在沒有節日，會顯示平常的夜市裝飾。';
+  fill($('festMode'), [[true, '依日期自動裝飾'], [false, '關閉']].map(([v, l]) => chip(l, look.fest === v, () => { look.fest = v; trial = null; saveLook(); })));
+  fill($('festTry'), FESTS.map(f => chip(f.name, trial === f, () => { trial = trial === f ? null : f; renderLook(); if (trial) go('draw'); }, f.icons[0])));
+  renderFest();
+}
+/* 跨過午夜再回到網頁時，節日跟著更新 */
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderLook(); });
+
 /* ---------- 分頁 ---------- */
 function go(tab) {
   document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + tab);
@@ -761,7 +860,7 @@ function go(tab) {
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
 function render() { renderDraw(); renderShops(); renderSet(); }
 
-go('draw'); load();
+renderLook(); go('draw'); load();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>

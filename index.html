@@ -148,9 +148,19 @@
       <h2><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>怎麼更新到 GitHub</h2>
       <ol class="steps">
         <li>按「匯出 restaurants.json」，把檔案存下來。</li>
-        <li>打開 GitHub 儲存庫，上傳檔案，蓋掉 index.html 旁邊的舊檔。</li>
+        <li>按下面的「打開 GitHub 上傳頁」，選剛剛的檔案，再按 Commit changes。</li>
         <li>等一兩分鐘再重新開啟網站，看到新內容就完成了。</li>
       </ol>
+      <div class="stack"><a class="btn primary" id="ghLink" target="_blank" rel="noopener" hidden>打開 GitHub 上傳頁</a></div>
+      <details id="ghEdit">
+        <summary>上傳頁連結<small id="ghNow"></small></summary>
+        <label class="field">儲存庫網址
+          <input id="ghUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://github.com/帳號/儲存庫" aria-describedby="ghErr">
+        </label>
+        <p class="error" id="ghErr" hidden>請貼上 https://github.com/ 開頭的儲存庫網址</p>
+        <div class="actions"><button type="button" class="btn" id="ghSave">儲存連結</button><button type="button" class="btn" id="ghAuto" hidden>恢復自動</button></div>
+        <p class="note">連結只記在這台裝置，不會寫進 JSON。</p>
+      </details>
     </div>
 
     <div class="panel">
@@ -699,7 +709,41 @@ $('addBtn').onclick = () => openEditor();
 $('addWant').onclick = () => openEditor(null, 'want');
 
 /* ---------- 備份 ---------- */
-const exported = () => { dirty = false; renderSet(); };
+let waiting = false;                       // 已匯出，等著上傳
+const exported = () => { dirty = false; waiting = true; renderSet(); };
+
+/* GitHub 上傳頁：把儲存庫網址換成 /upload/分支/資料夾 */
+function uploadUrl(text) {
+  let u; try { u = new URL(text.trim()); } catch { return ''; }
+  if (u.protocol !== 'https:' || !/^(www\.)?github\.com$/.test(u.hostname)) return '';
+  const [user, repo, kind, branch, ...dir] = u.pathname.split('/').filter(Boolean);
+  if (!user || !repo) return '';
+  if (kind === 'blob') dir.pop();
+  const at = ['tree', 'blob', 'upload'].includes(kind) && branch ? [branch, ...dir] : ['main'];
+  return ['https://github.com', user, repo.replace(/\.git$/, ''), 'upload', ...at].join('/');
+}
+/* 帳號.github.io/儲存庫/資料夾/ → 自動推出上傳頁 */
+function guessUrl({ hostname, pathname } = location) {
+  const user = (hostname.match(/^([a-z0-9-]+)\.github\.io$/i) || [])[1]; if (!user) return '';
+  const [repo, ...dir] = pathname.replace(/[^/]*\.html?$/, '').split('/').filter(Boolean);
+  return ['https://github.com', user, repo || `${user}.github.io`, 'upload', 'main', ...dir].join('/');
+}
+const ghUrl = () => uploadUrl(look.repo || '') || guessUrl();
+function renderGh() {
+  const u = ghUrl();
+  $('ghLink').hidden = !u; if (u) $('ghLink').href = u;
+  $('ghNow').textContent = u ? decodeURI(u).split('/').slice(3, 5).join('/') : '還沒設定';
+  if (!u) $('ghEdit').open = true;
+  $('ghAuto').hidden = !(look.repo && guessUrl());
+  if (document.activeElement !== $('ghUrl')) $('ghUrl').value = u;
+}
+$('ghSave').onclick = () => {
+  const u = uploadUrl($('ghUrl').value); $('ghErr').hidden = !!u;
+  if (!u) return $('ghUrl').focus();
+  look.repo = u; saveLook(); renderGh(); $('ghEdit').open = false; toast('連結存好了');
+};
+$('ghAuto').onclick = () => { delete look.repo; saveLook(); renderGh(); $('ghErr').hidden = true; toast('已恢復自動連結'); };
+$('ghLink').onclick = () => { waiting = false; renderSet(); };
 $('exportBtn').onclick = async () => {
   const text = exportText(), file = new File([text], FILE, { type: 'application/json' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
@@ -767,13 +811,19 @@ function renderSet() {
   $('dataStatus').textContent = mode === 'loading' ? '正在讀取…' : `目前有 ${n} 家店。` + (dirty ? '有變更還沒上傳。' : '');
   $('dirtyDot').hidden = !dirty;
   document.body.classList.toggle('readonly', mode !== 'online');
-  $('banner').hidden = !(dirty || mode === 'backup');
+  if (dirty) waiting = false;
+  $('banner').hidden = !(dirty || waiting || mode === 'backup');
   $('bannerText').textContent = mode === 'backup'
     ? `${problem}。${day ? `先用 ${day} 的備份，只能抽卡和查看。` : '這台裝置也還沒有備份。'}`
-    : '有變更還沒存到 GitHub，關掉網頁就會消失。';
-  $('bannerBtn').textContent = mode === 'backup' ? '重試' : '匯出';
+    : waiting ? '檔案匯出了，上傳到 GitHub 才算存好。' : '有變更還沒存到 GitHub，關掉網頁就會消失。';
+  $('bannerBtn').textContent = mode === 'backup' ? '重試' : waiting ? '去上傳' : '匯出';
 }
-$('bannerBtn').onclick = () => mode === 'backup' ? load() : $('exportBtn').click();
+$('bannerBtn').onclick = () => {
+  if (mode === 'backup') return load();
+  if (!waiting) return $('exportBtn').click();
+  if (ghUrl()) return $('ghLink').click();
+  go('set'); $('ghEdit').scrollIntoView({ block: 'center' });
+};
 addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 
 /* ---------- 主圖 ---------- */
@@ -985,7 +1035,7 @@ function go(tab) {
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
 function render() { renderDraw(); renderShops(); renderSet(); }
 
-renderLook(); go('draw'); load(); locate();
+renderLook(); renderGh(); go('draw'); load(); locate();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>

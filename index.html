@@ -62,7 +62,7 @@
       <button type="button" class="btn primary w" id="addBtn">新增店家</button>
     </div>
     <div class="tools" id="shopTools">
-      <input type="search" id="search" placeholder="搜尋店名、地區、類型" aria-label="搜尋店家">
+      <input type="search" id="search" placeholder="搜尋店名、地區、餐點" aria-label="搜尋店家">
       <select id="sort" aria-label="排序方式">
         <option value="new">最近新增</option>
         <option value="rating">評分高到低</option>
@@ -143,7 +143,10 @@
         <input id="i-name" maxlength="60" autocomplete="off" aria-describedby="nameErr">
       </label>
       <p class="error" id="nameErr" hidden>請輸入店名</p>
+      <div class="dup" id="dup" role="status" hidden><p id="dupText"></p><button type="button" class="btn" id="dupOpen">看那一家</button></div>
 
+      <details id="more">
+      <summary>更多欄位<small>地區、類型、必點、評分</small></summary>
       <label class="field">縣市
         <select id="i-city"></select>
       </label>
@@ -162,13 +165,20 @@
       <fieldset><legend>每人價位</legend><div class="chips" id="i-price"></div></fieldset>
       <fieldset id="ratingBlock"><legend>評分</legend><div class="chips" id="i-rating"></div></fieldset>
 
-      <label class="field">備註、推薦餐點
+      <label class="field">必點（用頓號或換行分開）
+        <textarea id="i-must" rows="2" maxlength="300" placeholder="例如：乾麵、滷蛋"></textarea>
+      </label>
+      <label class="field">不要點
+        <textarea id="i-avoid" rows="2" maxlength="300"></textarea>
+      </label>
+      <label class="field">備註
         <textarea id="i-note" rows="3" maxlength="500"></textarea>
       </label>
+      </details>
 
       <button type="button" class="btn danger" id="delBtn" hidden>刪除這家店</button>
     </div>
-    <div class="sheet-foot"><button type="submit" class="btn primary wide">儲存</button></div>
+    <div class="sheet-foot"><button type="submit" class="btn primary wide" id="saveBtn">儲存</button></div>
   </form>
 </dialog>
 
@@ -245,6 +255,9 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
 }
 
+/* 「乾麵、滷蛋」這類文字 ↔ 清單 */
+const dishes = v => [...new Set((Array.isArray(v) ? v : String(v || '').split(/[、,，;；\n]+/)).map(x => String(x).trim().slice(0, 40)).filter(Boolean))].slice(0, 20);
+
 /* ---------- 資料 ---------- */
 function clean(r) {
   if (!r || typeof r !== 'object' || !r.id) return null;
@@ -260,6 +273,7 @@ function clean(r) {
     meals: MEALS.filter(m => Array.isArray(r.meals) && r.meals.includes(m)),
     price: [1, 2, 3, 4].includes(r.price) ? r.price : 0,
     rating: [1, 2, 3, 4, 5].includes(r.rating) ? r.rating : 0,
+    must: dishes(r.must), avoid: dishes(r.avoid),
     note: String(r.note || ''),
     status: r.status === 'want' ? 'want' : 'been',
     city: CITIES.includes(r.city) ? r.city : '',
@@ -325,7 +339,9 @@ function tags(r) {
 }
 const stars = n => n ? h('span', { class: 'stars', role: 'img', 'aria-label': `${n} 顆星` }, '★'.repeat(n), h('i', {}, '★'.repeat(5 - n))) : null;
 const mapLink = (r, cls = 'btn') => h('a', { class: cls, href: mapUrl(r), target: '_blank', rel: 'noopener' }, '看地圖');
-const shareText = r => [`今天吃「${r.name}」！`, [r.city, r.type, r.price && priceText(r.price).replace(' 以', '以') + ' 元'].filter(Boolean).join('・').replace(/以([上下]) 元/, '元以$1'), r.note, mapUrl(r)].filter(Boolean).join('\n');
+const menu = r => r.must.length + r.avoid.length > 0 && h('dl', { class: 'menu' },
+  ...[['必點', r.must, 'yes'], ['不要點', r.avoid, 'no']].filter(x => x[1].length).map(([l, xs, c]) => h('div', { class: c }, h('dt', {}, l), h('dd', {}, xs.join('、')))));
+const shareText = r => [`今天吃「${r.name}」！`, [r.city, r.type, r.price && priceText(r.price).replace(' 以', '以') + ' 元'].filter(Boolean).join('・').replace(/以([上下]) 元/, '元以$1'), r.must.length && '必點：' + r.must.join('、'), r.note, mapUrl(r)].filter(Boolean).join('\n');
 async function share(r) {
   const text = shareText(r);
   if (navigator.share) {
@@ -399,7 +415,7 @@ function renderDraw() {
   } else if (!list.length) {
     say('口袋還是空的', '放幾家店進來，就能開始抽。');
     table.replaceChildren(h('div', { class: 'empty' },
-      h('ol', { class: 'steps' }, h('li', {}, '在 Google 地圖找到店家，按「分享」複製連結。'), h('li', {}, '貼進來，選好縣市、類型和餐別。'), h('li', {}, '回到這裡翻一張牌，今天就吃它。')),
+      h('ol', { class: 'steps' }, h('li', {}, '在 Google 地圖找到店家，按「分享」複製連結。'), h('li', {}, '貼進來，確認店名就能存，其他欄位之後再補。'), h('li', {}, '回到這裡翻一張牌，今天就吃它。')),
       h('button', { type: 'button', class: 'btn primary w', onclick: () => openEditor() }, '新增第一家店')));
   } else if (!pool.length) {
     say('這樣抽不到牌', '沒有店符合這些條件。');
@@ -408,7 +424,7 @@ function renderDraw() {
   } else if (shown) {
     say(play === 'duel' ? '冠軍出爐！' : '就決定是它了！', shown.status === 'want' ? '這家還沒吃過，今天去嘗鮮。' : '不想吃？再來一次也沒關係。');
     table.replaceChildren(h('article', { class: 'result', tabindex: '-1' },
-      h('h2', {}, shown.name), stars(shown.rating), tags(shown),
+      h('h2', {}, shown.name), stars(shown.rating), tags(shown), menu(shown),
       shown.note && h('p', { class: 'memo' }, shown.note),
       h('div', { class: 'actions' }, mapLink(shown, 'btn primary'),
         h('button', { type: 'button', class: 'btn', onclick: () => share(shown) }, '分享'),
@@ -467,7 +483,7 @@ function shopCard(r) {
   const btn = (label, fn, cls = 'btn w') => h('button', { type: 'button', class: cls, 'aria-label': `${label}：${r.name}`, onclick: fn }, label);
   return h('li', { class: 'shop' },
     h('div', { class: 'shop-top' }, h('h2', {}, r.name), stars(r.rating)),
-    tags(r), r.note && h('p', { class: 'memo' }, r.note),
+    tags(r), menu(r), r.note && h('p', { class: 'memo' }, r.note),
     h('div', { class: 'actions' }, mapLink(r),
       r.status === 'want' && btn('吃過了', () => openEditor(r, 'been'), 'btn primary w'),
       btn('分享', () => share(r), 'btn'), btn('編輯', () => openEditor(r))));
@@ -478,7 +494,7 @@ function renderShops() {
   const count = {}; list.forEach(r => { if (r.type) count[r.type] = (count[r.type] || 0) + 1; });
   const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
   $('shopSub').textContent = list.length ? `收了 ${list.length} 家` + (top && top[1] > 1 ? `，最多的是${top[0]}（${top[1]} 家）` : '') : '把吃過、想再吃的店都收進來';
-  const rows = list.filter(r => !q || [r.name, r.type, r.note, r.map, r.city, ...r.areas].join(' ').toLowerCase().includes(q));
+  const rows = list.filter(r => !q || [r.name, r.type, r.note, r.map, r.city, ...r.areas, ...r.must].join(' ').toLowerCase().includes(q));
   rows.sort({
     new: (a, b) => b.createdAt - a.createdAt,
     rating: (a, b) => b.rating - a.rating || b.createdAt - a.createdAt,
@@ -495,7 +511,23 @@ function renderShops() {
 $('search').oninput = renderShops; $('sort').onchange = renderShops;
 
 /* ---------- 編輯 ---------- */
-let editing = null, draft = null, delArmed = false;
+let editing = null, draft = null, delArmed = false, dupOk = false;
+/* 重複提醒：只在新增時檢查，店名相同／互相包含，或地圖連結相同 */
+const plain = t => t.toLowerCase().replace(/臺/g, '台').replace(/[\s\p{P}\p{S}]/gu, '');
+function findDup() {
+  if (editing) return null;
+  const n = plain($('i-name').value), url = ($('i-map').value.match(/https?:\/\/\S+/) || [])[0];
+  return shops().find(r => (url && r.map === url) || (n && plain(r.name) === n)) ||
+    shops().find(r => { const o = plain(r.name); return Math.min(n.length, o.length) >= 3 && (o.includes(n) || n.includes(o)); }) || null;
+}
+function showDup() {
+  const d = findDup();
+  $('dup').hidden = !d;
+  if (d) $('dupText').textContent = `${d.status === 'want' ? '想吃清單' : '吃過的店'}裡已經有「${d.name}」${d.city ? `（${d.city}）` : ''}，是同一家嗎？`;
+  $('saveBtn').textContent = d ? '不是同一家，照樣新增' : '儲存';
+  return d;
+}
+$('dupOpen').onclick = () => { const d = findDup(); if (d) openEditor(d); };
 $('i-city').append(h('option', { value: '' }, '還沒選'), ...CITIES.map(c => h('option', { value: c }, c)));
 function openEditor(r, status) {
   if (locked()) return;
@@ -504,9 +536,11 @@ function openEditor(r, status) {
   $('editorTitle').textContent = !r ? '新增店家' : status && status !== r.status ? '吃過了，幾顆星？' : '編輯店家';
   $('i-map').value = r?.map || ''; $('i-name').value = r?.name || ''; $('i-type').value = r?.type || '';
   $('i-city').value = r?.city || ''; $('i-area').value = ''; $('i-note').value = r?.note || '';
+  $('i-must').value = (r?.must || []).join('、'); $('i-avoid').value = (r?.avoid || []).join('、');
+  $('more').open = !!r; dupOk = false; showDup();
   $('nameErr').hidden = true; $('i-name').removeAttribute('aria-invalid');
   $('delBtn').hidden = !r; delArmed = false; $('delBtn').textContent = '刪除這家店';
-  drawForm(); $('editor').showModal(); document.querySelector('.sheet-body').scrollTop = 0;
+  drawForm(); if (!$('editor').open) $('editor').showModal(); document.querySelector('.sheet-body').scrollTop = 0;
   if (r && status && status !== r.status) $('ratingBlock').scrollIntoView({ block: 'center' });
 }
 function drawForm() {
@@ -524,29 +558,32 @@ function takeArea() { const a = $('i-area').value.trim(); if (a) draft.areas.add
 $('addArea').onclick = () => { if (!$('i-area').value.trim()) return $('i-area').focus(); takeArea(); drawForm(); };
 $('i-area').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('addArea').click(); } };
 $('i-type').oninput = drawForm;
+$('i-name').oninput = () => { dupOk = false; showDup(); };
 /* 手機分享的文字常是「店名＋連結」：自動拆開，店名空白時幫忙填入；看得出縣市也一起填 */
 $('i-map').addEventListener('change', () => {
   const v = $('i-map').value.trim(), m = v.match(/https?:\/\/\S+/);
   let full = v; try { full = decodeURIComponent(v); } catch {}
   full = full.replace(/臺/g, '台');
   if (!$('i-city').value) $('i-city').value = CITIES.find(c => c !== '國外' && full.includes(c)) || '';
-  if (!m) return;
+  if (!m) return showDup();
   let name = v.slice(0, m.index).split('\n').map(s => s.trim()).filter(Boolean)[0] || '';
   const p = m[0].match(/\/maps\/place\/([^/@?]+)/);
   if (!name && p) { try { name = decodeURIComponent(p[1].replace(/\+/g, ' ')); } catch {} }
   $('i-map').value = m[0];
   if (name && !$('i-name').value.trim()) $('i-name').value = name.slice(0, 60);
+  dupOk = false; showDup();
 });
 $('form').onsubmit = e => {
   e.preventDefault();
   const name = $('i-name').value.trim();
   if (!name) { $('nameErr').hidden = false; $('i-name').setAttribute('aria-invalid', 'true'); $('i-name').focus(); return; }
+  if (!dupOk && $('dup').hidden && showDup()) { dupOk = true; $('dup').scrollIntoView({ block: 'center' }); return; }
   takeArea();
   const ok = put({
     id: editing?.id || newId(), createdAt: editing?.createdAt || Date.now(), name, status: draft.status,
     map: $('i-map').value.trim(), city: $('i-city').value, areas: [...draft.areas],
     type: $('i-type').value.trim(), meals: MEALS.filter(m => draft.meals.has(m)),
-    price: draft.price, rating: draft.status === 'want' ? 0 : draft.rating, note: $('i-note').value.trim()
+    price: draft.price, rating: draft.status === 'want' ? 0 : draft.rating, must: dishes($('i-must').value), avoid: dishes($('i-avoid').value), note: $('i-note').value.trim()
   });
   $('editor').close(); if (ok) toast(`已儲存${name}`);
 };

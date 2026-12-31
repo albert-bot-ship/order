@@ -168,7 +168,7 @@
 
   <!-- 外觀設定 -->
   <section class="view" id="view-look" aria-labelledby="h-look" hidden>
-    <div class="view-head"><svg class="badge" aria-hidden="true"><use href="#ic-gear"/></svg><div><h1 id="h-look">設定</h1><p class="sub">外觀只記在這台裝置，不會寫進 JSON</p></div></div>
+    <div class="view-head"><svg class="badge" aria-hidden="true"><use href="#ic-gear"/></svg><div><h1 id="h-look">設定</h1><p class="sub">外觀和位置只記在這台裝置，不會寫進 JSON</p></div></div>
     <div class="panel">
       <h2><svg class="ico" aria-hidden="true"><use href="#ic-palette"/></svg>主題色</h2>
       <p class="lead">點一下馬上換，隨時可以換回來。</p>
@@ -178,6 +178,9 @@
       <h2><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>天空</h2>
       <p class="lead" id="skyNow"></p>
       <div class="chips" id="skyMode"></div>
+      <h3 class="gap">日出日落的位置</h3>
+      <p class="lead" id="geoNow" role="status"></p>
+      <div class="chips" id="geoMode"></div>
       <h3 class="gap"><label for="skyTry">拖拉看一天的變化</label></h3>
       <div class="slide"><input type="range" id="skyTry" min="0" max="1439" step="1"><output id="skyTime" for="skyTry"></output></div>
       <button type="button" class="btn" id="skyBack" hidden>結束預覽</button>
@@ -818,7 +821,7 @@ $('photoFile').onchange = e => {
 /* ---------- 外觀：主題色、節日 ---------- */
 const LOOK = 'eat-today:look';
 const THEMES = [['purple', '夜市紫', '#2a1c40', '#c9a7ff', '#ffce5c'], ['berry', '草莓粉', '#4a1a33', '#ffb3cb', '#ffd873'], ['matcha', '抹茶綠', '#1f3529', '#b5d99c', '#ffd166'], ['ocean', '深夜藍', '#14233f', '#9cc8f5', '#ffc65c']];
-let look = { theme: 'purple', fest: true, sky: 'auto', ...read(LOOK, {}) }, trial = null;
+let look = { theme: 'purple', fest: true, sky: 'auto', geo: /iPhone/.test(navigator.userAgent), pos: null, ...read(LOOK, {}) }, trial = null;
 const saveLook = () => { try { localStorage.setItem(LOOK, JSON.stringify(look)); } catch {} renderLook(); };
 /* 農曆由瀏覽器內建曆法換算，每年自動對日期 */
 function lunar(d) {
@@ -855,18 +858,49 @@ function setFloats(icons) {
 }
 
 /* ---------- 天空：依日出日落連續變化 ---------- */
-/* 台灣中部（北緯 24.1、東經 120.7）的日出日落，單位是台灣時間當天第幾分鐘 */
-function sunTimes(now) {
-  const tw = new Date(now.getTime() + 288e5), rad = Math.PI / 180;
-  const n = Math.floor((Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), tw.getUTCDate()) - Date.UTC(tw.getUTCFullYear(), 0, 0)) / 864e5);
-  const b = 2 * Math.PI * (n - 81) / 364, eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
-  const dec = 23.45 * Math.sin(2 * Math.PI * (284 + n) / 365) * rad, lat = 24.1 * rad;
-  const half = 4 * Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(dec)) - Math.tan(lat) * Math.tan(dec)) / rad;
-  const noon = 720 + 4 * (120 - 120.7) - eot;
-  return { rise: noon - half, set: noon + half };
+/* 有定位就用所在地座標＋手機的時區，沒有就用台灣中部＋台灣時間 */
+const TAIWAN = { lat: 24.1, lon: 120.7 };
+function place(now) {
+  const p = look.geo && look.pos;
+  return p && Number.isFinite(p.lat) && Number.isFinite(p.lon) ? { ...p, zone: -now.getTimezoneOffset() } : { ...TAIWAN, zone: 480 };
 }
-const minuteNow = () => { const d = new Date(Date.now() + 288e5); return d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60; };
-const clock = m => `${pad(Math.floor(m / 60) % 24)}:${pad(Math.floor(m % 60))}`;
+/* 日出日落，單位是當地時間當天第幾分鐘 */
+function sunTimes(now) {
+  const at = place(now), here = new Date(now.getTime() + at.zone * 6e4), rad = Math.PI / 180;
+  const n = Math.floor((Date.UTC(here.getUTCFullYear(), here.getUTCMonth(), here.getUTCDate()) - Date.UTC(here.getUTCFullYear(), 0, 0)) / 864e5);
+  const b = 2 * Math.PI * (n - 81) / 364, eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+  const dec = 23.45 * Math.sin(2 * Math.PI * (284 + n) / 365) * rad, lat = Math.max(-89, Math.min(89, at.lat)) * rad;
+  const x = Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(dec)) - Math.tan(lat) * Math.tan(dec);
+  const half = 4 * Math.acos(Math.max(-1, Math.min(1, x))) / rad, noon = 720 + at.zone - 4 * at.lon - eot;   // 極圈的永晝、永夜也不會出錯
+  return { rise: noon - half, set: noon + half, noon, polar: x <= -1 ? '永晝，太陽不會下山' : x >= 1 ? '永夜，太陽不會升起' : '',
+    /* 白天或夜晚很短的地方，把漸變時間按比例縮短 */
+    inner: Math.min(1, half / 180), outer: Math.min(1, (720 - half) / 80) };
+}
+const minuteNow = () => { const n = new Date(), d = new Date(n.getTime() + place(n).zone * 6e4); return d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60; };
+const clock = m => { m = ((Math.floor(m) % 1440) + 1440) % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+
+let geoState = '', geoAt = 0;
+function locate() {
+  if (!look.geo) return;
+  if (!navigator.geolocation || !isSecureContext) { geoState = 'none'; return renderSky(); }
+  geoState = 'busy'; geoAt = Date.now(); renderSky();
+  navigator.geolocation.getCurrentPosition(p => {
+    if (!look.geo) return;
+    /* 只留到小數一位（約 11 公里），算日出日落已經夠用；只存在這台裝置 */
+    look.pos = { lat: Math.round(p.coords.latitude * 10) / 10, lon: Math.round(p.coords.longitude * 10) / 10 };
+    geoState = 'ok'; saveLook();
+  }, e => { geoState = e.code === 1 ? 'denied' : 'fail'; renderSky(); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 18e5 });
+}
+function geoText() {
+  if (!look.geo) return '固定用台灣中部的時間，出國也不會變。';
+  const last = look.pos ? '先用上次的位置。' : '先用台灣的時間。';
+  if (geoState === 'busy') return '正在取得位置…' + last;
+  if (geoState === 'denied') return `定位沒有開放，${last}請到 iPhone 的「設定」允許 Safari 使用位置，再按一次「依我的位置」。`;
+  if (geoState === 'fail') return `暫時抓不到位置，${last}`;
+  if (geoState === 'none') return `這個瀏覽器不能定位，${last}`;
+  let zone = ''; try { zone = new Intl.DateTimeFormat('zh-TW', { timeZoneName: 'long' }).formatToParts(new Date()).find(x => x.type === 'timeZoneName').value; } catch {}
+  return `已經用你現在的位置計算${zone ? `，手機時區是${zone}` : ''}。`;
+}
 const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const hex = a => '#' + a.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
 const lum = c => rgb(c).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((t, x, i) => t + x * [.2126, .7152, .0722][i], 0);
@@ -879,32 +913,34 @@ const PERIODS = {
   night: { name: '夜市', icons: ['tea', 'skewer', 'rice'] }
 };
 let period = PERIODS.night, skyTrial = null;
-function skyAt(t, { rise: R, set: S }, night) {
+function skyAt(t, { rise: R, set: S, inner: I, outer: O }, night) {
   /* 每個節點：[時間, 天頂色, 地平線色, 白天程度, 夜晚程度]，兩點之間平滑混色 */
-  const stops = [[R - 75, night, night, 0, 1], [R - 25, '#4d3b7a', '#c07a94', 0, .4], [R + 12, '#f2b3a0', '#ffdca8', .2, 0], [R + 70, '#ffe7ab', '#fff5da', .6, 0], [R + 210, '#93d5f5', '#e6f7ff', 1, 0],
-    [S - 120, '#93d5f5', '#e6f7ff', 1, 0], [S - 50, '#ffcf94', '#ffe9c4', .5, 0], [S, '#8a4180', '#ff9f70', .05, .1], [S + 28, '#4c2f6b', '#a4567f', 0, .6], [S + 60, night, night, 0, 1]];
+  const stops = [[R - 75 * O, night, night, 0, 1], [R - 25 * O, '#4d3b7a', '#c07a94', 0, .4], [R + 12 * I, '#f2b3a0', '#ffdca8', .2, 0], [R + 70 * I, '#ffe7ab', '#fff5da', .6, 0], [R + 210 * I, '#93d5f5', '#e6f7ff', 1, 0],
+    [S - 120 * I, '#93d5f5', '#e6f7ff', 1, 0], [S - 50 * I, '#ffcf94', '#ffe9c4', .5, 0], [S, '#8a4180', '#ff9f70', .05, .1], [S + 28 * O, '#4c2f6b', '#a4567f', 0, .6], [S + 60 * O, night, night, 0, 1]];
   let i = stops.findIndex(x => t < x[0]);
   const [p, q] = i <= 0 ? [stops[0], stops[0]] : [stops[i - 1], stops[i]];
   const k = p === q ? 0 : (t - p[0]) / (q[0] - p[0]), mix = (a, b) => hex(rgb(a).map((x, j) => x + (rgb(b)[j] - x) * k));
   return { top: mix(p[1], q[1]), low: mix(p[2], q[2]), day: p[3] + (q[3] - p[3]) * k, night: p[4] + (q[4] - p[4]) * k };
 }
 function renderSky() {
-  const sun = sunTimes(new Date()), { rise: R, set: S } = sun, root = document.documentElement.style;
-  const t = skyTrial ?? (look.sky === 'day' ? (R + S) / 2 : look.sky === 'night' ? 0 : minuteNow());
+  const sun = sunTimes(new Date()), { rise: R, set: S, noon, inner: I, outer: O } = sun, root = document.documentElement.style;
+  const raw = sun.polar ? (R < S ? noon : noon + 720) : skyTrial ?? (look.sky === 'day' ? noon : look.sky === 'night' ? noon + 720 : minuteNow());
+  const t = noon - 720 + (((raw - noon + 720) % 1440) + 1440) % 1440;     // 換成以當地正午為中心，跨日也連續
   const theme = THEMES.find(x => x[0] === look.theme) || THEMES[0], a = skyAt(t, sun, theme[2]);
   const ink = '#1a0f2b', cream = '#ffffff', dark = contrast(a.top, ink) > contrast(a.top, cream);
   const pick = c => dark ? ink : contrast(a.top, c) >= 5 ? c : cream;
-  const p = clamp((t - R) / (S - R)), q = ((t - S + 1440) % 1440) / (R - S + 1440);
+  const p = clamp((t - R) / Math.max(1, S - R)), q = ((t - S + 1440) % 1440) / Math.max(1, R - S + 1440);
   const set = { '--sky-top': a.top, '--sky-low': a.low, '--sky-text': dark ? ink : cream, '--sky-title': pick(theme[4]), '--sky-sub': pick(theme[3]), '--day': a.day.toFixed(3), '--dark': a.night.toFixed(3),
     '--sun-x': (6 + 86 * p).toFixed(2), '--sun-y': (250 - 190 * Math.sin(Math.PI * p)).toFixed(1), '--sun-o': Math.min(clamp((t - R + 10) / 35), clamp((S + 15 - t) / 35)).toFixed(3), '--sun-w': clamp(1 - Math.min(t - R, S - t) / 130).toFixed(3),
     '--moon-x': (54 + 34 * clamp(q)).toFixed(2), '--moon-y': (84 - 46 * Math.sin(Math.PI * clamp(q))).toFixed(1) };
   for (const k in set) root.setProperty(k, set[k]);
   document.querySelector('meta[name="theme-color"]').content = a.top;
-  period = PERIODS[t < R - 30 || t >= S + 40 ? 'night' : t < R + 210 ? 'morning' : t < S - 90 ? 'day' : 'dusk'];
+  period = PERIODS[t < R - 30 * O || t >= S + 40 * O ? 'night' : t < R + 210 * I ? 'morning' : t < S - 90 * I ? 'day' : 'dusk'];
   $('period').textContent = '・' + period.name;
-  $('skyNow').textContent = `今天日出 ${clock(R)}，日落 ${clock(S)}（以台灣中部計算）。`;
+  $('skyNow').textContent = sun.polar ? `今天是${sun.polar}。` : `今天日出 ${clock(R)}，日落 ${clock(S)}（${look.geo && look.pos ? '你所在的位置' : '台灣中部'}）。`;
+  $('geoNow').textContent = geoText();
   $('skyTime').textContent = `${clock(t)} ${period.name}`;
-  if (document.activeElement !== $('skyTry') || skyTrial === null) $('skyTry').value = Math.floor(t);
+  if (document.activeElement !== $('skyTry') || skyTrial === null) $('skyTry').value = ((Math.floor(t) % 1440) + 1440) % 1440;
   $('skyBack').hidden = skyTrial === null;
   renderFest();
 }
@@ -930,6 +966,7 @@ function renderLook() {
   fill($('themes'), THEMES.map(([id, name, ...c]) => h('button', { type: 'button', class: 'theme', 'aria-pressed': String(look.theme === id), onclick: () => { look.theme = id; saveLook(); } },
     h('span', { class: 'swatch' }, ...c.map(x => h('i', { style: `background:${x}` }))), name)));
   fill($('skyMode'), [['auto', '自動'], ['day', '固定白天'], ['night', '固定夜晚']].map(([v, l]) => chip(l, look.sky === v, () => { look.sky = v; skyTrial = null; saveLook(); })));
+  fill($('geoMode'), [[true, '依我的位置'], [false, '固定用台灣']].map(([v, l]) => chip(l, look.geo === v, () => { look.geo = v; if (!v) look.pos = null; saveLook(); locate(); })));
   const now = todayFest();
   $('festNow').textContent = now ? `現在是${now.name}期間。` : '現在沒有節日，會顯示平常的夜市裝飾。';
   fill($('festMode'), [[true, '依日期自動裝飾'], [false, '關閉']].map(([v, l]) => chip(l, look.fest === v, () => { look.fest = v; trial = null; saveLook(); })));
@@ -937,7 +974,7 @@ function renderLook() {
   renderSky();
 }
 /* 跨過午夜再回到網頁時，節日跟著更新 */
-document.addEventListener('visibilitychange', () => { if (!document.hidden) renderLook(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; renderLook(); renderDraw(); if (Date.now() - geoAt > 18e5) locate(); });
 
 /* ---------- 分頁 ---------- */
 function go(tab) {
@@ -948,7 +985,7 @@ function go(tab) {
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
 function render() { renderDraw(); renderShops(); renderSet(); }
 
-renderLook(); go('draw'); load();
+renderLook(); go('draw'); load(); locate();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>

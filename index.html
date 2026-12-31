@@ -19,35 +19,43 @@
 <body>
 
 <main>
+  <div class="banner" id="banner" role="status" hidden><p id="bannerText"></p><button type="button" class="btn" id="bannerBtn"></button></div>
   <!-- 抽卡 -->
   <section class="view" id="view-draw" aria-labelledby="h-draw">
     <header class="hero">
       <div class="hero-text">
+        <p class="today" id="today"></p>
         <h1 id="h-draw">今天<br>吃什麼？</h1>
-        <p id="drawHint" aria-live="polite"></p>
+        <p class="greet" id="greet"></p>
       </div>
       <div class="mascot" data-mascot></div>
     </header>
 
-    <div class="table" id="table"></div>
+    <div class="table">
+      <div class="table-head"><h2 id="tableTitle"></h2><p id="drawHint" aria-live="polite"></p></div>
+      <div id="table"></div>
+    </div>
 
     <div class="panel filters">
       <div class="row-head">
         <h2>想吃哪種？</h2>
         <button type="button" class="link" id="clearFilters" hidden>清除條件</button>
       </div>
+      <p class="lead">先縮小範圍再抽。都不選，就從全部店家裡抽。</p>
       <h3>餐別</h3><div class="chips" id="f-meals"></div>
       <div id="typeBlock"><h3>類型</h3><div class="chips" id="f-types"></div></div>
       <h3>每人價位</h3><div class="chips" id="f-prices"></div>
       <h3>評分</h3><div class="chips" id="f-rating"></div>
     </div>
+
+    <div id="homeMore"></div>
   </section>
 
   <!-- 店家 -->
   <section class="view" id="view-shops" aria-labelledby="h-shops" hidden>
     <div class="view-head">
-      <h1 id="h-shops">口袋店家</h1>
-      <button type="button" class="btn primary" id="addBtn">新增店家</button>
+      <div><h1 id="h-shops">口袋店家</h1><p class="sub" id="shopSub"></p></div>
+      <button type="button" class="btn primary w" id="addBtn">新增店家</button>
     </div>
     <div class="tools" id="shopTools">
       <input type="search" id="search" placeholder="搜尋店名、類型、備註" aria-label="搜尋店家">
@@ -62,13 +70,13 @@
 
   <!-- 紀錄 -->
   <section class="view" id="view-log" aria-labelledby="h-log" hidden>
-    <div class="view-head"><h1 id="h-log">吃過紀錄</h1></div>
+    <div class="view-head"><div><h1 id="h-log">吃過紀錄</h1><p class="sub" id="logSub"></p></div></div>
     <div id="logList"></div>
   </section>
 
   <!-- 設定 -->
   <section class="view" id="view-set" aria-labelledby="h-set" hidden>
-    <div class="view-head"><h1 id="h-set">備份與主圖</h1></div>
+    <div class="view-head"><div><h1 id="h-set">備份與主圖</h1><p class="sub">資料以 GitHub 上的 restaurants.json 為準</p></div></div>
 
     <div class="panel">
       <h2>店家資料</h2>
@@ -76,21 +84,31 @@
       <div class="stack">
         <button type="button" class="btn primary" id="exportBtn">匯出 restaurants.json</button>
         <button type="button" class="btn" id="copyBtn">複製 JSON 內容</button>
-        <button type="button" class="btn" id="importBtn">匯入 JSON</button>
+        <button type="button" class="btn w" id="importBtn">匯入 JSON</button>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
-      <p class="note">把 restaurants.json 上傳到 GitHub，和 index.html 放同一層，網站開啟時會自動讀取並合併。同一家店有兩個版本時，保留較晚修改的那個。</p>
+      <p class="note">新增或修改的內容只留在目前的畫面，上傳到 GitHub 才算存好。</p>
+    </div>
+
+    <div class="panel">
+      <h2>怎麼更新到 GitHub</h2>
+      <ol class="steps">
+        <li>按「匯出 restaurants.json」，把檔案存下來。</li>
+        <li>打開 GitHub 儲存庫，上傳檔案，蓋掉 index.html 旁邊的舊檔。</li>
+        <li>等一兩分鐘再重新開啟網站，看到新內容就完成了。</li>
+      </ol>
     </div>
 
     <div class="panel">
       <h2>主圖</h2>
+      <p class="lead">首頁陪你選餐廳的夥伴，可以換成你喜歡的圖片。</p>
       <div class="mascot preview" data-mascot></div>
       <div class="stack">
-        <button type="button" class="btn primary" id="photoBtn">換成我的照片</button>
-        <button type="button" class="btn" id="photoReset" hidden>換回小兔子</button>
+        <button type="button" class="btn primary w" id="photoBtn">換成我的照片</button>
+        <button type="button" class="btn w" id="photoReset" hidden>換回小兔子</button>
         <input type="file" id="photoFile" accept="image/*" hidden>
       </div>
-      <p class="note">照片會一起寫進 restaurants.json，換裝置也看得到。網頁圖示和主畫面圖示也會跟著換；已加到主畫面的，要刪掉重新加入才會更新。去背的 PNG 效果最好。</p>
+      <p class="note">照片會一起寫進 restaurants.json，上傳 GitHub 後換裝置也看得到。網頁圖示和主畫面圖示也會跟著換；已加到主畫面的，要刪掉重新加入才會更新。去背的 PNG 效果最好。</p>
     </div>
   </section>
 </main>
@@ -183,7 +201,8 @@
 'use strict';
 
 /* ---------- 常數 ---------- */
-const KEY = 'eat-today:data', META = 'eat-today:meta', PHOTO = 'eat-today:photo';
+const OLD = ['eat-today:data', 'eat-today:meta', 'eat-today:photo'];   // 舊版存在本機的資料
+const CACHE = 'eat-today:github-copy';                                  // 離線用的唯讀備份
 const FILE = 'restaurants.json';
 const PHOTO_OK = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 const MEALS = ['早餐', '午餐', '下午茶', '晚餐', '宵夜'];
@@ -204,10 +223,6 @@ function h(tag, props = {}, ...kids) {
   return el;
 }
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-function write(k, v) {
-  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
-  catch { toast('存不進這台裝置，請先匯出備份'); return false; }
-}
 const pad = n => String(n).padStart(2, '0');
 const iso = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const nice = s => { const [y, m, d] = s.split('-').map(Number); return `${y}/${m}/${d}`; };
@@ -240,17 +255,25 @@ function clean(r) {
   };
 }
 const rowsOf = j => (Array.isArray(j) ? j : j && Array.isArray(j.restaurants) ? j.restaurants : null);
-let all = (read(KEY, []) || []).map(clean).filter(Boolean);
-let meta = read(META, {}) || {};
+let all = [];                              // 店家資料只放在記憶體，來源是 GitHub
+let pic = { data: null, updatedAt: 0 };    // 主圖
+let dirty = false;                         // 有變更還沒匯出
+let mode = 'loading';                      // loading｜online｜backup（唯讀）
+let backupAt = 0, problem = '';
 const shops = () => all.filter(r => !r.deleted);
 
 function save(changed = true) {
-  const ok = write(KEY, all);
-  if (changed) { meta.dirty = true; write(META, meta); }
+  if (changed) dirty = true;
   render();
-  return ok;
+  return true;
+}
+function locked() {
+  if (mode === 'online') return false;
+  toast(mode === 'loading' ? '還在讀取，請稍等一下' : '現在是唯讀備份，連上 GitHub 才能修改');
+  return true;
 }
 function put(r) {
+  if (locked()) return false;
   r.updatedAt = Date.now();
   const i = all.findIndex(x => x.id === r.id);
   if (i < 0) all.push(r); else all[i] = r;
@@ -268,19 +291,14 @@ function merge(rows) {
   return n;
 }
 /* 主圖：和店家一樣，以較晚更換者為準（data 為 null 代表用小兔子） */
-const photo = () => { const p = read(PHOTO, null); return PHOTO_OK.test(p || '') ? p : null; };
-function setPhoto(data, at) {
-  if (data) { if (!write(PHOTO, data)) return false; }
-  else { try { localStorage.removeItem(PHOTO); } catch {} }
-  meta.photoAt = at; write(META, meta); renderMascot();
-  return true;
-}
+const photo = () => PHOTO_OK.test(pic.data || '') ? pic.data : null;
+function setPhoto(data, at) { pic = { data, updatedAt: at }; renderMascot(); return true; }
 function mergePhoto(j) {
   const m = j && j.mascot, at = Number(m && m.updatedAt) || 0;
-  if (at <= (meta.photoAt || 0) || !(m.data === null || PHOTO_OK.test(m.data))) return false;
+  if (at <= pic.updatedAt || !(m.data === null || PHOTO_OK.test(m.data))) return false;
   return setPhoto(m.data, at);
 }
-const exportText = () => JSON.stringify({ app: 'eat-today', version: 1, exportedAt: new Date().toISOString(), mascot: { data: photo(), updatedAt: meta.photoAt || 0 }, restaurants: all }, null, 2);
+const exportText = () => JSON.stringify({ app: 'eat-today', version: 1, exportedAt: new Date().toISOString(), mascot: { data: photo(), updatedAt: pic.updatedAt }, restaurants: all }, null, 2);
 
 function mapUrl(r) {
   const m = r.map.match(/https?:\/\/\S+/);
@@ -289,7 +307,7 @@ function mapUrl(r) {
 }
 const priceText = p => (PRICES.find(x => x[0] === p) || [])[1];
 function tags(r) {
-  const t = [r.type, r.meals.join('、'), r.price && `${priceText(r.price)} 元`].filter(Boolean);
+  const t = [r.type, r.meals.join('、'), r.price && priceText(r.price).replace(/(\d+)( 以[下上])?$/, '$1 元$2')].filter(Boolean);
   return h('p', { class: 'tags' }, ...t.map(x => h('span', {}, x)));
 }
 const stars = n => n ? h('span', { class: 'stars', role: 'img', 'aria-label': `${n} 顆星` }, '★'.repeat(n), h('i', {}, '★'.repeat(5 - n))) : null;
@@ -338,33 +356,65 @@ function renderDraw() {
 
   const pool = candidates(), sig = pool.map(r => r.id).sort().join();
   if (sig !== deckSig) { deckSig = sig; deal(); }
-  const table = $('table'), hint = $('drawHint');
+  const table = $('table'), hint = $('drawHint'), title = $('tableTitle');
+  renderHome(list);
   const shown = result && list.find(r => r.id === result);
 
-  if (!list.length) {
-    hint.textContent = '口袋還是空的，先放幾家店進來。';
-    table.replaceChildren(h('div', { class: 'empty' }, h('p', {}, '加入吃過的店，就能開始抽卡。'),
-      h('button', { type: 'button', class: 'btn primary', onclick: () => openEditor() }, '新增第一家店')));
+  if (mode === 'loading') {
+    title.textContent = '洗牌中'; hint.textContent = '正在從 GitHub 讀取店家…'; table.replaceChildren();
+  } else if (!list.length) {
+    title.textContent = '口袋還是空的'; hint.textContent = '放幾家吃過的店進來，就能開始抽卡。';
+    table.replaceChildren(h('div', { class: 'empty' }, h('ol', { class: 'steps' }, h('li', {}, '在 Google 地圖找到店家，按「分享」複製連結。'), h('li', {}, '貼進來，選好類型、餐別和價位。'), h('li', {}, '回到這裡翻一張牌，今天就吃它。')),
+      h('button', { type: 'button', class: 'btn primary w', onclick: () => openEditor() }, '新增第一家店')));
   } else if (!pool.length) {
-    hint.textContent = '沒有店符合這些條件。';
+    title.textContent = '這樣抽不到牌'; hint.textContent = '沒有店符合這些條件。';
     table.replaceChildren(h('div', { class: 'empty' }, h('p', {}, '少選一兩個條件再試試。'),
       h('button', { type: 'button', class: 'btn primary', onclick: clearFilters }, '清除條件')));
   } else if (shown) {
-    hint.textContent = '就決定是它了！';
+    title.textContent = '就決定是它了！'; hint.textContent = '不想吃？再抽一次也沒關係。';
     table.replaceChildren(h('article', { class: 'result', tabindex: '-1' },
       h('h2', {}, shown.name), stars(shown.rating), tags(shown),
       shown.note && h('p', { class: 'memo' }, shown.note),
       h('p', { class: 'last' }, shown.visits.length ? `上次吃：${nice(shown.visits[0])}` : '還沒有用餐日期'),
       h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'btn primary', onclick: () => eatToday(shown) }, '今天吃這家'),
+        h('button', { type: 'button', class: 'btn primary w', onclick: () => eatToday(shown) }, '今天吃這家'),
         mapLink(shown),
         h('button', { type: 'button', class: 'btn', onclick: () => { deal(); renderDraw(); table.querySelector('.card')?.focus({ preventScroll: true }); } }, '再抽一次'))));
   } else {
-    hint.textContent = `${pool.length} 家店洗好了，挑一張翻開。`;
+    title.textContent = '翻一張，聽牌的'; hint.textContent = `${pool.length} 家店洗好了，挑一張翻開。`;
     const mid = (deck.length - 1) / 2;
     table.replaceChildren(h('div', { class: 'fan' }, ...deck.map((id, i) =>
       h('button', { type: 'button', class: 'card', style: `--o:${i - mid};--a:${Math.abs(i - mid)}`, 'aria-label': `翻開第 ${i + 1} 張卡`, onclick: () => pick(id) }, h('span', {}, '？')))));
   }
+}
+/* ---------- 首頁其他內容：全部由自己的紀錄算出來 ---------- */
+const daysAgo = d => { const [y, m, x] = d.split('-').map(Number), n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(y, m - 1, x)) / 864e5); };
+const ago = d => { const n = daysAgo(d); return n <= 0 ? '今天' : n === 1 ? '昨天' : `${n} 天前`; };
+const GREETS = [
+  [5, '還沒睡？來點宵夜，還是等早餐店開門。'], [10, '早安，先把早餐吃飽再說。'], [14, '中午了，肚子應該在叫了吧。'],
+  [17, '下午有點嘴饞，剛好來份點心。'], [21, '忙完一天，晚餐吃好一點。'], [24, '這個時間還餓，就是宵夜時間。']];
+function renderHome(list) {
+  const n = new Date();
+  $('today').textContent = `${n.getMonth() + 1} 月 ${n.getDate()} 日，星期${'日一二三四五六'[n.getDay()]}`;
+  $('greet').textContent = GREETS.find(g => n.getHours() < g[0])[1];
+  if (!list.length) return $('homeMore').replaceChildren();
+  const month = iso().slice(0, 7), seen = list.filter(r => r.visits.length);
+  const times = list.reduce((a, r) => a + r.visits.filter(d => d.startsWith(month)).length, 0);
+  const fav = [...seen].sort((a, b) => b.visits.length - a.visits.length)[0];
+  const stat = (v, l) => h('div', {}, h('dt', {}, l), h('dd', {}, v));
+  const rows = (title, lead, rs, right) => rs.length > 0 && h('div', { class: 'panel' }, h('h2', {}, title), h('p', { class: 'lead' }, lead),
+    h('ul', { class: 'lines' }, ...rs.map(r => h('li', {}, h('a', { href: mapUrl(r), target: '_blank', rel: 'noopener' }, r.name), h('span', {}, right(r))))));
+  const recent = seen.filter(r => daysAgo(r.visits[0]) < 30).sort((a, b) => b.visits[0].localeCompare(a.visits[0])).slice(0, 3);
+  const longAgo = seen.filter(r => daysAgo(r.visits[0]) >= 30).sort((a, b) => a.visits[0].localeCompare(b.visits[0])).slice(0, 3);
+  const never = list.filter(r => !r.visits.length).slice(0, 3);
+  $('homeMore').replaceChildren(...[
+    h('div', { class: 'panel' }, h('h2', {}, '我的吃貨小檔案'),
+      h('dl', { class: 'stats' }, stat(`${list.length} 家`, '口袋店家'), stat(`${times} 次`, '這個月吃過')),
+      fav && h('p', { class: 'fav' }, `最常去的是「${fav.name}」，去過 ${fav.visits.length} 次。`)),
+    rows('最近吃了這些', '剛吃過的，今天要不要換換口味？', recent, r => ago(r.visits[0])),
+    rows('好久沒去了', '超過一個月沒吃，差不多該想念了。', longAgo, r => ago(r.visits[0])),
+    rows('還沒記過日期', '收進口袋，但還沒有用餐紀錄的店。', never, r => r.type || '未分類')
+  ].filter(Boolean));
 }
 function pick(id) {
   result = lastId = id; renderDraw();
@@ -377,6 +427,9 @@ $('clearFilters').onclick = clearFilters;
 function renderShops() {
   const list = shops(), q = $('search').value.trim().toLowerCase(), by = $('sort').value;
   $('shopTools').hidden = !list.length;
+  const count = {}; list.forEach(r => { if (r.type) count[r.type] = (count[r.type] || 0) + 1; });
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
+  $('shopSub').textContent = list.length ? `收了 ${list.length} 家` + (top && top[1] > 1 ? `，最多的是${top[0]}（${top[1]} 家）` : '') : '把吃過、想再吃的店都收進來';
   const rows = list.filter(r => !q || [r.name, r.type, r.note, r.map].join(' ').toLowerCase().includes(q));
   rows.sort({
     new: (a, b) => b.createdAt - a.createdAt,
@@ -388,8 +441,8 @@ function renderShops() {
     tags(r), r.note && h('p', { class: 'memo' }, r.note),
     r.visits.length > 0 && h('p', { class: 'last' }, `吃過 ${r.visits.length} 次，上次 ${nice(r.visits[0])}`),
     h('div', { class: 'actions' }, mapLink(r),
-      h('button', { type: 'button', class: 'btn', onclick: () => eatToday(r) }, '今天吃了'),
-      h('button', { type: 'button', class: 'btn', 'aria-label': `編輯${r.name}`, onclick: () => openEditor(r) }, '編輯'))))
+      h('button', { type: 'button', class: 'btn w', onclick: () => eatToday(r) }, '今天吃了'),
+      h('button', { type: 'button', class: 'btn w', 'aria-label': `編輯${r.name}`, onclick: () => openEditor(r) }, '編輯'))))
     : [h('li', { class: 'empty' }, h('p', {}, list.length ? '找不到符合的店家。' : '還沒有店家。按「新增店家」，貼上 Google 地圖連結就可以開始。'))]));
 }
 $('search').oninput = renderShops; $('sort').onchange = renderShops;
@@ -397,10 +450,14 @@ $('search').oninput = renderShops; $('sort').onchange = renderShops;
 /* ---------- 紀錄 ---------- */
 function renderLog() {
   const v = shops().flatMap(r => r.visits.map(d => ({ d, r }))).sort((a, b) => b.d.localeCompare(a.d));
+  $('logSub').textContent = v.length ? `一共記了 ${v.length} 次，最早是 ${nice(v[v.length - 1].d)}` : '每一餐都值得記一筆';
   if (!v.length) return $('logList').replaceChildren(h('div', { class: 'empty' }, h('p', {}, '還沒有紀錄。抽到店後按「今天吃這家」，就會記在這裡。')));
   const months = new Map();
   for (const x of v) { const m = x.d.slice(0, 7); months.has(m) ? months.get(m).push(x) : months.set(m, [x]); }
-  $('logList').replaceChildren(...[...months].map(([m, xs]) => h('div', { class: 'panel month' },
+  const best = shops().filter(r => r.visits.length > 1).sort((a, b) => b.visits.length - a.visits.length).slice(0, 3);
+  const rank = best.length ? [h('div', { class: 'panel' }, h('h2', {}, '回訪排行榜'), h('p', { class: 'lead' }, '去過兩次以上的，都是真愛。'),
+    h('ul', { class: 'lines' }, ...best.map(r => h('li', {}, h('b', {}, r.name), h('span', {}, `${r.visits.length} 次`)))))] : [];
+  $('logList').replaceChildren(...rank, ...[...months].map(([m, xs]) => h('div', { class: 'panel month' },
     h('h2', {}, `${+m.slice(0, 4)} 年 ${+m.slice(5)} 月`),
     h('ul', {}, ...xs.map(({ d, r }) => h('li', {}, h('time', { datetime: d }, `${+d.slice(8)} 日`),
       h('button', { type: 'button', onclick: () => openEditor(r) }, r.name)))))));
@@ -409,6 +466,7 @@ function renderLog() {
 /* ---------- 編輯 ---------- */
 let editing = null, draft = null, delArmed = false;
 function openEditor(r) {
+  if (locked()) return;
   editing = r || null;
   draft = { meals: new Set(r?.meals), price: r?.price || 0, rating: r?.rating || 0, visits: [...(r?.visits || [])] };
   $('editorTitle').textContent = r ? '編輯店家' : '新增店家';
@@ -466,16 +524,16 @@ $('closeEditor').onclick = () => $('editor').close();
 $('addBtn').onclick = () => openEditor();
 
 /* ---------- 備份 ---------- */
-const exported = () => { meta.dirty = false; write(META, meta); renderSet(); };
+const exported = () => { dirty = false; renderSet(); };
 $('exportBtn').onclick = async () => {
   const text = exportText(), file = new File([text], FILE, { type: 'application/json' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); exported(); return; }
+    try { await navigator.share({ files: [file] }); exported(); toast('記得上傳到 GitHub'); return; }
     catch (e) { if (e.name === 'AbortError') return; }
   }
   const url = URL.createObjectURL(file), a = h('a', { href: url, download: FILE });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
-  exported(); toast('已匯出 ' + FILE);
+  exported(); toast('已匯出，記得上傳到 GitHub');
 };
 $('copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(exportText()); exported(); toast('已複製，可以直接貼到 GitHub'); }
@@ -483,26 +541,65 @@ $('copyBtn').onclick = async () => {
 };
 $('importBtn').onclick = () => $('importFile').click();
 $('importFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const f = e.target.files[0]; e.target.value = ''; if (!f || locked()) return;
   try {
     const j = JSON.parse(await f.text()), rows = rowsOf(j); if (!rows) throw 0;
-    const n = merge(rows), pic = mergePhoto(j); save(n > 0 || pic);
-    toast([n && `已匯入 ${n} 筆`, pic && '主圖已更新'].filter(Boolean).join('，') || '資料已經是最新的');
+    const n = merge(rows), p = mergePhoto(j); save(n > 0 || p);
+    toast([n && `已匯入 ${n} 筆`, p && '主圖已更新'].filter(Boolean).join('，') || '資料已經是最新的');
   } catch { toast('讀不懂這個檔案，請選從這裡匯出的 JSON'); }
 };
-async function pull() {
-  if (!location.protocol.startsWith('http')) return;
-  try {
-    const res = await fetch('./' + FILE, { cache: 'no-store' }); if (!res.ok) return;
-    const j = await res.json(), rows = rowsOf(j); if (!rows) return;
-    const n = merge(rows); mergePhoto(j); save(false); if (n) toast(`從 GitHub 讀到 ${n} 筆更新`);
-  } catch { /* 沒有檔案或離線時，用裝置內的資料 */ }
+/* 從 GitHub 讀取。讀不到時改用上次讀到的備份，而且只能看 */
+async function load() {
+  mode = 'loading'; problem = ''; render();
+  let j = null;
+  const cached = read(CACHE, null);
+  if (location.protocol.startsWith('http')) {
+    try {
+      const res = await fetch(`./${FILE}?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout?.(12000) });
+      if (res.ok) {
+        const text = await res.text();
+        try { j = JSON.parse(text); } catch {}
+        if (!rowsOf(j)) { j = null; problem = 'GitHub 上的 restaurants.json 讀不懂'; }
+      } else if (res.status !== 404) problem = 'GitHub 暫時沒有回應';
+      else if (cached) problem = 'GitHub 上找不到 restaurants.json';
+    } catch { problem = '現在連不上 GitHub'; }
+  }
+  all = []; pic = { data: null, updatedAt: 0 }; dirty = false;
+  if (problem) {
+    mode = 'backup'; backupAt = cached?.at || 0;
+    if (cached) { merge(rowsOf(cached.json) || []); mergePhoto(cached.json); }
+    adoptOld();
+  } else {
+    mode = 'online';
+    if (j) {
+      merge(rowsOf(j)); mergePhoto(j);
+      try { localStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), json: j })); } catch {}
+    }
+    if (adoptOld()) dirty = true;
+    else if (j) OLD.forEach(k => { try { localStorage.removeItem(k); } catch {} });
+  }
+  renderMascot(); render();
+}
+/* 舊版存在本機的店家先帶進來；等 GitHub 上都有了才清掉，避免遺失 */
+function adoptOld() {
+  const rows = read(OLD[0], []), m = read(OLD[1], {}), data = read(OLD[2], null);
+  const n = Array.isArray(rows) ? merge(rows) : 0;
+  const p = mergePhoto({ mascot: { data, updatedAt: m?.photoAt || (data ? 1 : 0) } });
+  return n > 0 || p;
 }
 function renderSet() {
-  const n = shops().length;
-  $('dataStatus').textContent = `這台裝置有 ${n} 家店。` + (meta.dirty ? '有變更還沒匯出。' : '');
-  $('dirtyDot').hidden = !meta.dirty;
+  const n = shops().length, day = backupAt ? nice(iso(new Date(backupAt))) : '';
+  $('dataStatus').textContent = mode === 'loading' ? '正在讀取…' : `目前有 ${n} 家店。` + (dirty ? '有變更還沒上傳。' : '');
+  $('dirtyDot').hidden = !dirty;
+  document.body.classList.toggle('readonly', mode !== 'online');
+  $('banner').hidden = !(dirty || mode === 'backup');
+  $('bannerText').textContent = mode === 'backup'
+    ? `${problem}。${day ? `先用 ${day} 的備份，只能抽卡和查看。` : '這台裝置也還沒有備份。'}`
+    : '有變更還沒存到 GitHub，關掉網頁就會消失。';
+  $('bannerBtn').textContent = mode === 'backup' ? '重試' : '匯出';
 }
+$('bannerBtn').onclick = () => mode === 'backup' ? load() : $('exportBtn').click();
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 
 /* ---------- 主圖 ---------- */
 /* 網頁圖示、主畫面圖示跟著主圖走：去背圖墊薰衣草底完整顯示，一般照片置中裁成正方形 */
@@ -529,9 +626,9 @@ function renderMascot() {
   renderIcons(p);
 }
 $('photoBtn').onclick = () => $('photoFile').click();
-$('photoReset').onclick = () => { setPhoto(null, Date.now()); save(); };
+$('photoReset').onclick = () => { if (locked()) return; setPhoto(null, Date.now()); save(); };
 $('photoFile').onchange = e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const f = e.target.files[0]; e.target.value = ''; if (!f || locked()) return;
   const url = URL.createObjectURL(f), img = new Image();
   img.onload = () => {
     const s = Math.min(1, 520 / Math.max(img.width, img.height)), c = document.createElement('canvas');
@@ -540,7 +637,7 @@ $('photoFile').onchange = e => {
     /* 有透明背景才用 PNG，一般照片用 JPEG，讓 JSON 小一點 */
     const px = g.getImageData(0, 0, c.width, c.height).data; let clear = false;
     for (let i = 3; i < px.length; i += 4) if (px[i] < 250) { clear = true; break; }
-    if (setPhoto(clear ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85), Date.now())) { save(); toast('主圖換好了，記得匯出備份'); }
+    if (setPhoto(clear ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85), Date.now())) { save(); toast('主圖換好了'); }
   };
   img.onerror = () => { URL.revokeObjectURL(url); toast('打不開這張圖，請換一張試試'); };
   img.src = url;
@@ -555,9 +652,8 @@ function go(tab) {
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
 function render() { renderDraw(); renderShops(); renderLog(); renderSet(); }
 
-/* 舊版換過的照片沒有時間，補上後才會進備份 */
-if (photo() && !meta.photoAt) { meta.photoAt = Date.now(); meta.dirty = true; write(META, meta); }
-renderMascot(); render(); go('draw'); pull();
+go('draw'); load();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
 </body>

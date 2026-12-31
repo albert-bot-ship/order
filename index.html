@@ -18,11 +18,32 @@
 </head>
 <body>
 
+<!-- 原創食物圖示 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-bowl" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12c-2-3 2-4 0-7M24 12c-2-3 2-4 0-7M34 12c-2-3 2-4 0-7" fill="none"/><path fill="#ffce5c" d="M5 21h38c0 12-7 20-14 20H19C12 41 5 33 5 21Z"/><path fill="none" stroke="#fff8ec" d="m12 29 4 4 4-4 4 4 4-4 4 4 4-4"/><path d="M3 21h42" fill="none"/></g></symbol>
+<symbol id="ic-noodle" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff8ec" d="M9 22c0-9 6-13 15-13s15 4 15 13Z"/><path fill="none" stroke="#e58a3c" d="M14 21c0-6 3-8 5-8M21 21c0-6 2-8 4-8M28 21c0-5 2-7 4-7"/><circle cx="33" cy="17" r="4" fill="#fff"/><circle cx="33" cy="17" r="1" fill="#ffb21a" stroke="#ffb21a"/><path fill="#ef6f5e" d="M5 22h38c0 12-7 19-14 19H19C12 41 5 34 5 22Z"/><path fill="none" d="M29 13 42 3M33 13 45 6"/></g></symbol>
+<symbol id="ic-pot" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M17 10c-2-3 2-3 0-6M30 10c-2-3 2-3 0-6"/><path fill="#ef6f5e" d="M8 20h32v12c0 6-4 9-9 9H17c-5 0-9-3-9-9Z"/><path fill="#ffce5c" d="M8 20c1-5 8-7 16-7s15 2 16 7Z"/><path fill="none" d="M8 25H3M40 25h5"/><circle cx="19" cy="17" r="1.500" fill="#2a1c40"/><circle cx="28" cy="17" r="1.500" fill="#2a1c40"/></g></symbol>
+<symbol id="ic-sushi" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf8" d="M6 27c0-5 4-7 18-7s18 2 18 7v5c0 5-4 7-18 7S6 37 6 32Z"/><path fill="#ff9a76" d="M4 23c2-8 10-12 20-12s18 4 20 12c-3 4-8 3-12 1-5-2-11-2-16 0-4 2-9 3-12-1Z"/><path fill="none" stroke="#fff1dc" d="m15 14 5 7M24 13l5 7M33 14l4 7"/></g></symbol>
+<symbol id="ic-rice" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf8" d="M24 6c4 0 6 2 8 6l10 19c3 6 0 10-6 10H12c-6 0-9-4-6-10l10-19c2-4 4-6 8-6Z"/><path fill="#3d5a45" d="M16 28h16v13H16Z"/><circle cx="19" cy="22" r="1.300" fill="#2a1c40"/><circle cx="29" cy="22" r="1.300" fill="#2a1c40"/></g></symbol>
+<symbol id="ic-skewer" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M24 3v42"/><circle cx="24" cy="12" r="7" fill="#ef6f5e"/><circle cx="24" cy="23" r="7" fill="#ffce5c"/><circle cx="24" cy="34" r="7" fill="#9ccb86"/><path fill="none" stroke="#fff" d="M20 10l2-2M20 21l2-2M20 32l2-2"/></g></symbol>
+<symbol id="ic-pizza" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#e0a068" d="M5 13c12-9 26-9 38 0l-4 5C29 11 19 11 9 18Z"/><path fill="#ffce5c" d="M9 18c10-7 20-7 30 0L24 44Z"/><circle cx="20" cy="21" r="3" fill="#ef6f5e"/><circle cx="29" cy="23" r="3" fill="#ef6f5e"/><circle cx="24" cy="32" r="2.500" fill="#ef6f5e"/></g></symbol>
+<symbol id="ic-burger" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#e0a068" d="M6 20C6 11 14 7 24 7s18 4 18 13Z"/><path fill="#9ccb86" d="M5 24c4-4 6 3 10 0s6 3 9 0 6 3 10 0 6 3 9 0v5H5Z"/><path fill="#9a5733" d="M6 28h36v5H6Z"/><path fill="#e0a068" d="M7 33h34c0 6-3 8-7 8H14c-4 0-7-2-7-8Z"/><path fill="none" stroke="#fff1dc" d="m17 14 2-1M25 12h2M32 15l2 1"/></g></symbol>
+<symbol id="ic-pepper" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ef6f5e" d="M14 14c8-4 15 0 16 8 1 9 6 12 13 11-5 8-17 9-24 2-6-6-9-15-5-21Z"/><path fill="#9ccb86" d="M12 16c-1-5 3-8 8-7 4 0 6 3 6 6-5-2-9-2-14 1Z"/><path fill="none" d="M17 9c0-3-2-5-5-5"/></g></symbol>
+<symbol id="ic-tea" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="m27 14 4-11h5"/><path fill="#fff8ec" d="M11 14h26l-3 27c0 2-2 3-4 3H18c-2 0-4-1-4-3Z"/><path fill="#d99b63" stroke="none" d="M13.500 22h21l-2 18c0 1-1 2-3 2h-11c-2 0-3-1-3-2Z"/><path fill="none" d="M9 14h30"/><g fill="#2a1c40" stroke="none"><circle cx="19" cy="38" r="2.300"/><circle cx="25" cy="38" r="2.300"/><circle cx="22" cy="33.500" r="2.300"/><circle cx="29" cy="34" r="2.300"/></g></g></symbol>
+<symbol id="ic-star" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce5c" d="M24 5c2 0 3 1 4 4l3 7 8 1c5 1 6 4 2 7l-6 5 2 8c1 5-2 7-6 4l-7-4-7 4c-4 3-7 1-6-4l2-8-6-5c-4-3-3-6 2-7l8-1 3-7c1-3 2-4 4-4Z"/></g></symbol>
+<symbol id="ic-heart" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#f58f7c" d="M24 42C10 33 5 26 5 18.500 5 8 18 6 24 15 30 6 43 8 43 18.500 43 26 38 33 24 42Z"/><path fill="none" stroke="#fff" d="M12 17c0-3 2-5 5-5"/></g></symbol>
+<symbol id="ic-box" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#e0a068" d="M6 16 24 7l18 9v18l-18 9-18-9Z"/><path fill="none" d="m6 16 18 9 18-9M24 25v18"/><path fill="#ffce5c" d="m14 12 18 9v7l5-3v-6L19 9.500Z"/></g></symbol>
+<symbol id="ic-frame" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce5c" d="M6 9h36v30H6Z"/><path fill="#c9a7ff" d="M12 15h24v18H12Z"/><path fill="#fff8ec" d="m12 33 8-10 6 6 4-4 6 8Z"/><circle cx="30" cy="20" r="2" fill="#ffce5c"/></g></symbol>
+<symbol id="ic-ticket" viewBox="0 0 48 48"><g stroke="#2a1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff8ec" d="M9 6h24l7 7v29H9Z"/><path fill="none" d="M16 17h14M16 24h16M16 31h10"/></g></symbol>
+</defs></svg>
+
 <main>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="banner" id="banner" role="status" hidden><p id="bannerText"></p><button type="button" class="btn" id="bannerBtn"></button></div>
   <!-- 抽卡 -->
   <section class="view" id="view-draw" aria-labelledby="h-draw">
     <header class="hero">
+      <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><svg class="float f1" aria-hidden="true"><use href="#ic-tea"/></svg><svg class="float f2" aria-hidden="true"><use href="#ic-skewer"/></svg><svg class="float f3" aria-hidden="true"><use href="#ic-rice"/></svg></div>
       <div class="hero-text">
         <p class="today" id="today"></p>
         <h1 id="h-draw">今天<br>吃什麼？</h1>
@@ -39,7 +60,7 @@
 
     <div class="panel filters">
       <div class="row-head">
-        <h2>想吃哪種？</h2>
+        <h2><svg class="ico" aria-hidden="true"><use href="#ic-ticket"/></svg>想吃哪種？</h2>
         <button type="button" class="link" id="clearFilters" hidden>清除條件</button>
       </div>
       <p class="lead">先縮小範圍再抽。都不選，就從全部店家裡抽。</p>
@@ -58,7 +79,7 @@
   <!-- 店家 -->
   <section class="view" id="view-shops" aria-labelledby="h-shops" hidden>
     <div class="view-head">
-      <div><h1 id="h-shops">吃過的店</h1><p class="sub" id="shopSub"></p></div>
+      <svg class="badge" aria-hidden="true"><use href="#ic-noodle"/></svg><div><h1 id="h-shops">吃過的店</h1><p class="sub" id="shopSub"></p></div>
       <button type="button" class="btn primary w" id="addBtn">新增店家</button>
     </div>
     <div class="tools" id="shopTools">
@@ -75,7 +96,7 @@
   <!-- 想吃 -->
   <section class="view" id="view-want" aria-labelledby="h-want" hidden>
     <div class="view-head">
-      <div><h1 id="h-want">想吃清單</h1><p class="sub" id="wantSub"></p></div>
+      <svg class="badge" aria-hidden="true"><use href="#ic-heart"/></svg><div><h1 id="h-want">想吃清單</h1><p class="sub" id="wantSub"></p></div>
       <button type="button" class="btn primary w" id="addWant">新增想吃</button>
     </div>
     <ul class="shops" id="wantList"></ul>
@@ -83,10 +104,10 @@
 
   <!-- 設定 -->
   <section class="view" id="view-set" aria-labelledby="h-set" hidden>
-    <div class="view-head"><div><h1 id="h-set">備份與主圖</h1><p class="sub">資料以 GitHub 上的 restaurants.json 為準</p></div></div>
+    <div class="view-head"><svg class="badge" aria-hidden="true"><use href="#ic-box"/></svg><div><h1 id="h-set">備份與主圖</h1><p class="sub">資料以 GitHub 上的 restaurants.json 為準</p></div></div>
 
     <div class="panel">
-      <h2>店家資料</h2>
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-box"/></svg>店家資料</h2>
       <p id="dataStatus"></p>
       <div class="stack">
         <button type="button" class="btn primary" id="exportBtn">匯出 restaurants.json</button>
@@ -98,7 +119,7 @@
     </div>
 
     <div class="panel">
-      <h2>怎麼更新到 GitHub</h2>
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>怎麼更新到 GitHub</h2>
       <ol class="steps">
         <li>按「匯出 restaurants.json」，把檔案存下來。</li>
         <li>打開 GitHub 儲存庫，上傳檔案，蓋掉 index.html 旁邊的舊檔。</li>
@@ -107,7 +128,7 @@
     </div>
 
     <div class="panel">
-      <h2>主圖</h2>
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-frame"/></svg>主圖</h2>
       <p class="lead">首頁陪你選餐廳的夥伴，可以換成你喜歡的圖片。</p>
       <div class="mascot preview" data-mascot></div>
       <div class="stack">
@@ -352,6 +373,16 @@ async function share(r) {
   catch { toast('這個瀏覽器不能分享'); }
 }
 
+/* ---------- 圖示 ---------- */
+const ICON = { 台式: 'rice', 日式: 'sushi', 韓式: 'pepper', 火鍋: 'pot', 麵飯: 'noodle', 小吃: 'skewer', 義式: 'pizza', 美式: 'burger', 泰式: 'pepper', 甜點飲料: 'tea' };
+function ico(name, cls = 'ico') {
+  const t = document.createElement('template');
+  t.innerHTML = `<svg class="${cls}" aria-hidden="true"><use href="#ic-${name}"/></svg>`;
+  return t.content.firstChild;
+}
+const dish = r => ico(ICON[r.type] || 'bowl', 'dish');
+const confetti = () => h('div', { class: 'confetti', 'aria-hidden': 'true' }, ...Array.from({ length: 18 }, (_, i) => h('i', { style: `--x:${Math.round(Math.cos(i * .35) * 190)}px;--y:${-60 - (i * 37) % 130}px;--r:${i * 67}deg` })));
+
 /* ---------- 抽卡與對決 ---------- */
 const filter = { status: '', cities: new Set(), areas: new Set(), meals: new Set(), types: new Set(), prices: new Set(), rating: 0 };
 const sets = ['cities', 'areas', 'meals', 'types', 'prices'];
@@ -371,8 +402,8 @@ function deal() {
   duel = shuffle(all).slice(0, 3).map(r => r.id);    // 前兩家先比，贏的再比第三家
   round = 1; result = null;
 }
-function chip(label, on, fn) {
-  return h('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick: fn }, label);
+function chip(label, on, fn, icon) {
+  return h('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick: fn }, icon && ico(icon), label);
 }
 /* 重畫後把焦點還給同一顆按鈕，鍵盤操作才不會中斷 */
 function fill(box, chips) {
@@ -385,7 +416,7 @@ const byName = (a, b) => a.localeCompare(b, 'zh-Hant');
 /* 只列出店家真的用到的選項 */
 function usedChips(key, values, box, block) {
   for (const v of filter[key]) if (!values.includes(v)) filter[key].delete(v);
-  fill($(box), values.map(v => chip(v, filter[key].has(v), flip(filter[key], v))));
+  fill($(box), values.map(v => chip(v, filter[key].has(v), flip(filter[key], v), key === 'types' && (ICON[v] || 'bowl'))));
   $(block).hidden = !values.length;
 }
 const usedAreas = list => { const u = [...new Set(list.flatMap(r => r.areas))]; return [...AREAS.filter(a => u.includes(a)), ...u.filter(a => !AREAS.includes(a)).sort(byName)]; };
@@ -424,7 +455,7 @@ function renderDraw() {
   } else if (shown) {
     say(play === 'duel' ? '冠軍出爐！' : '就決定是它了！', shown.status === 'want' ? '這家還沒吃過，今天去嘗鮮。' : '不想吃？再來一次也沒關係。');
     table.replaceChildren(h('article', { class: 'result', tabindex: '-1' },
-      h('h2', {}, shown.name), stars(shown.rating), tags(shown), menu(shown),
+      fresh && confetti(), dish(shown), h('h2', {}, shown.name), stars(shown.rating), tags(shown), menu(shown),
       shown.note && h('p', { class: 'memo' }, shown.note),
       h('div', { class: 'actions' }, mapLink(shown, 'btn primary'),
         h('button', { type: 'button', class: 'btn', onclick: () => share(shown) }, '分享'),
@@ -435,17 +466,21 @@ function renderDraw() {
     const total = Math.min(3, pool.length) - 1, last = round === total;
     say(last && total > 1 ? '最後一回合' : '這兩家，你選誰？', `第 ${round} 回合，共 ${total} 回合。點你比較想吃的那家。`);
     const fighter = i => { const r = list.find(x => x.id === duel[i]); return h('button', { type: 'button', class: 'fighter', onclick: () => win(i) },
-      h('b', {}, r.name), stars(r.rating), h('span', { class: 'mini' }, [r.type, r.city, r.price && priceText(r.price).replace(' ', '')].filter(Boolean).join('・') || (r.status === 'want' ? '想吃' : '吃過'))); };
+      dish(r), h('b', {}, r.name), stars(r.rating), h('span', { class: 'mini' }, [r.type, r.city, r.price && priceText(r.price).replace(' ', '')].filter(Boolean).join('・') || (r.status === 'want' ? '想吃' : '吃過'))); };
     table.replaceChildren(h('div', { class: 'duel' }, fighter(0), h('i', { 'aria-hidden': 'true' }, 'VS'), fighter(1)));
   } else {
     say('翻一張，聽牌的', `${pool.length} 家店洗好了，挑一張翻開。`);
     const mid = (deck.length - 1) / 2;
     table.replaceChildren(h('div', { class: 'fan' }, ...deck.map((id, i) =>
-      h('button', { type: 'button', class: 'card', style: `--o:${i - mid};--a:${Math.abs(i - mid)}`, 'aria-label': `翻開第 ${i + 1} 張卡`, onclick: () => pick(id) }, h('span', {}, '？')))));
+      h('button', { type: 'button', class: 'card', style: `--o:${i - mid};--a:${Math.abs(i - mid)}`, 'aria-label': `翻開第 ${i + 1} 張卡`, onclick: () => pick(id) }, h('span', {}, ico('bowl', 'back'))))));
   }
 }
 const focusTable = () => $('table').querySelector('.result, .card, .fighter')?.focus({ preventScroll: true });
-function pick(id) { result = lastId = id; renderDraw(); focusTable(); }
+let fresh = false;
+function pick(id) {
+  result = lastId = id; fresh = true; renderDraw(); fresh = false; focusTable();
+  const m = document.querySelector('.hero .mascot'); m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump');
+}
 /* 輸的退場，贏的留下來比下一家 */
 function win(i) {
   duel.splice(1 - i, 1);
@@ -466,15 +501,15 @@ function renderHome(list) {
   if (!list.length) return $('homeMore').replaceChildren();
   const been = list.filter(r => r.status === 'been'), want = list.filter(r => r.status === 'want');
   const stat = (v, l) => h('div', {}, h('dt', {}, l), h('dd', {}, v));
-  const rows = (title, lead, rs, right) => rs.length > 0 && h('div', { class: 'panel' }, h('h2', {}, title), h('p', { class: 'lead' }, lead),
+  const rows = (icon, title, lead, rs, right) => rs.length > 0 && h('div', { class: 'panel' }, h('h2', {}, ico(icon), title), h('p', { class: 'lead' }, lead),
     h('ul', { class: 'lines' }, ...rs.map(r => h('li', {}, h('a', { href: mapUrl(r), target: '_blank', rel: 'noopener' }, r.name), h('span', {}, right(r))))));
   const cities = CITIES.map(c => [c, list.filter(r => r.city === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
   $('homeMore').replaceChildren(...[
-    h('div', { class: 'panel' }, h('h2', {}, '我的吃貨小檔案'),
+    h('div', { class: 'panel' }, h('h2', {}, ico('bowl'), '我的吃貨小檔案'),
       h('dl', { class: 'stats' }, stat(`${been.length} 家`, '吃過的店'), stat(`${want.length} 家`, '想吃清單')),
       cities.length > 0 && h('p', { class: 'fav' }, `美食地圖：${cities.map(([c, k]) => `${c} ${k} 家`).join('、')}`)),
-    rows('心頭好', '四星以上，閉著眼睛選都不會錯。', been.filter(r => r.rating >= 4).sort((a, b) => b.rating - a.rating || b.createdAt - a.createdAt).slice(0, 3), r => stars(r.rating)),
-    rows('還在等你去吃', '剛放進想吃清單的店，找一天去嘗鮮吧。', [...want].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3), r => r.city || r.type || '想吃')
+    rows('star', '心頭好', '四星以上，閉著眼睛選都不會錯。', been.filter(r => r.rating >= 4).sort((a, b) => b.rating - a.rating || b.createdAt - a.createdAt).slice(0, 3), r => stars(r.rating)),
+    rows('heart', '還在等你去吃', '剛放進想吃清單的店，找一天去嘗鮮吧。', [...want].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3), r => r.city || r.type || '想吃')
   ].filter(Boolean));
 }
 
@@ -482,7 +517,7 @@ function renderHome(list) {
 function shopCard(r) {
   const btn = (label, fn, cls = 'btn w') => h('button', { type: 'button', class: cls, 'aria-label': `${label}：${r.name}`, onclick: fn }, label);
   return h('li', { class: 'shop' },
-    h('div', { class: 'shop-top' }, h('h2', {}, r.name), stars(r.rating)),
+    h('div', { class: 'shop-top' }, dish(r), h('h2', {}, r.name), stars(r.rating)),
     tags(r), menu(r), r.note && h('p', { class: 'memo' }, r.note),
     h('div', { class: 'actions' }, mapLink(r),
       r.status === 'want' && btn('吃過了', () => openEditor(r, 'been'), 'btn primary w'),
@@ -549,7 +584,7 @@ function drawForm() {
   fill($('i-status'), [['been', '吃過'], ['want', '想吃']].map(([v, l]) => chip(l, draft.status === v, () => { draft.status = v; drawForm(); })));
   $('ratingBlock').hidden = draft.status === 'want';
   fill($('i-areas'), areas.map(a => chip(a, draft.areas.has(a), () => { draft.areas.has(a) ? draft.areas.delete(a) : draft.areas.add(a); drawForm(); })));
-  fill($('typePick'), types.map(t => chip(t, $('i-type').value.trim() === t, () => { $('i-type').value = $('i-type').value.trim() === t ? '' : t; drawForm(); })));
+  fill($('typePick'), types.map(t => chip(t, $('i-type').value.trim() === t, () => { $('i-type').value = $('i-type').value.trim() === t ? '' : t; drawForm(); }, ICON[t] || 'bowl')));
   fill($('i-meals'), MEALS.map(m => chip(m, draft.meals.has(m), () => { draft.meals.has(m) ? draft.meals.delete(m) : draft.meals.add(m); drawForm(); })));
   fill($('i-price'), PRICES.map(([v, l]) => chip(l, draft.price === v, () => { draft.price = draft.price === v ? 0 : v; drawForm(); })));
   fill($('i-rating'), [1, 2, 3, 4, 5].map(n => chip(`${n} ★`, draft.rating === n, () => { draft.rating = draft.rating === n ? 0 : n; drawForm(); })));
